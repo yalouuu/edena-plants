@@ -122,6 +122,12 @@ async function placeOrder() {
           <p v-if="hasChanged" role="status" class="rounded-lg bg-mint/40 p-3">
             Le stock a changé : votre panier a été mis à jour.
           </p>
+          <p class="text-sm">
+            En commandant, vous acceptez nos
+            <RouterLink :to="{ name: 'terms' }" class="text-forest underline"
+              >conditions générales de vente</RouterLink
+            >.
+          </p>
           <ActionMessage :error="ordering.error" />
           <button
             type="button"
