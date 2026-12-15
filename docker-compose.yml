@@ -1,0 +1,38 @@
+# Local development services for Edena Plants.
+# Credentials come from the untracked .env file (see .env.example).
+name: edena-plants
+
+services:
+  database:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Copy .env.example to .env first}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-edena_plants}
+      MYSQL_USER: ${MYSQL_USER:-edena}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Copy .env.example to .env first}
+    ports:
+      # Bound to localhost so the database is never exposed on the network.
+      - "127.0.0.1:${MYSQL_PORT:-3309}:3306"
+    volumes:
+      - edena_plants_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: unless-stopped
+    environment:
+      PMA_HOST: database
+      PMA_PORT: 3306
+    ports:
+      - "127.0.0.1:${PHPMYADMIN_PORT:-8084}:80"
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  edena_plants_data:

@@ -1,0 +1,31 @@
+@import "./base.css";
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #173b25;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #e6e0cf;
+}
+
+/* Grand conteneur : header, footer, grandes sections */
+.conteneur-site {
+  width: 100%;
+  max-width: 1530px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Contenu intérieur plus étroit */
+.conteneur-contenu {
+  width: 100%;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
