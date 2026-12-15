@@ -15,8 +15,26 @@ function fillRegisterEmails(confirmation = EMAIL) {
   cy.get("#register-email-confirmation").type(confirmation);
 }
 
+function fillNames() {
+  cy.get("#register-first-name").type("Alex");
+  cy.get("#register-last-name").type("Petit");
+}
+
 describe("Login and registration forms", () => {
   beforeEach(() => {
+    // Counts the requests, to prove that an invalid form never reaches the API.
+    cy.intercept("POST", "/api/login", {
+      statusCode: 401,
+      body: { code: 401, message: "Identifiants invalides." },
+    }).as("login");
+    cy.intercept("POST", "/api/register", {
+      statusCode: 422,
+      body: {
+        violations: [
+          { propertyPath: "email", message: "Cette adresse mail est déjà utilisée." },
+        ],
+      },
+    }).as("register");
     cy.visit("/connexion");
   });
 
@@ -60,13 +78,13 @@ describe("Login and registration forms", () => {
       cy.get("#register-email-confirmation").should("have.value", EMAIL);
     });
 
-    it("clears the message when switching tabs", () => {
+    it("clears the error when switching tabs", () => {
       fillLogin();
       submitButton().click();
-      cy.get('[role="status"]').should("have.text", "Connexion en cours...");
+      cy.get('main [role="alert"]').should("contain.text", "Identifiants invalides.");
 
       openTab("Inscription");
-      cy.get('[role="status"]').should("have.text", "");
+      cy.get('main [role="alert"]').should("not.exist");
     });
   });
 
@@ -109,7 +127,9 @@ describe("Login and registration forms", () => {
       cy.get("#login-email").type(EMAIL);
       cy.get("#login-password").type(`${PASSWORD}{enter}`);
 
-      cy.get('[role="status"]').should("have.text", "Connexion en cours...");
+      cy.wait("@login")
+        .its("request.body")
+        .should("deep.equal", { email: EMAIL, password: PASSWORD });
     });
 
     it("ignores a forced submission of an invalid form", () => {
@@ -119,13 +139,14 @@ describe("Login and registration forms", () => {
       // Bypasses the disabled button to check the guard of the submit handler.
       form().trigger("submit");
 
-      cy.get('[role="status"]').should("have.text", "");
+      cy.get("@login.all").should("have.length", 0);
     });
   });
 
   describe("Registration emails", () => {
     beforeEach(() => {
       openTab("Inscription");
+      fillNames();
     });
 
     it("refuses two identical but invalid emails", () => {
@@ -168,6 +189,7 @@ describe("Login and registration forms", () => {
   describe("Registration password", () => {
     beforeEach(() => {
       openTab("Inscription");
+      fillNames();
       fillRegisterEmails();
     });
 
@@ -209,18 +231,32 @@ describe("Login and registration forms", () => {
       submitButton().should("be.disabled");
     });
 
-    it("submits a complete registration", () => {
+    it("shows the errors sent by the API next to the fields", () => {
       cy.get("#register-password").type(PASSWORD);
       submitButton().should("be.enabled").click();
 
-      cy.get('[role="status"]').should("have.text", "Inscription en cours...");
+      cy.wait("@register").its("request.body").should("deep.equal", {
+        firstName: "Alex",
+        lastName: "Petit",
+        email: EMAIL,
+        password: PASSWORD,
+      });
+      form().should("contain.text", "Cette adresse mail est déjà utilisée.");
+    });
+
+    it("needs the first and last names", () => {
+      cy.get("#register-password").type(PASSWORD);
+      submitButton().should("be.enabled");
+
+      cy.get("#register-last-name").clear();
+      submitButton().should("be.disabled");
     });
 
     it("ignores a forced submission with a weak password", () => {
       cy.get("#register-password").type("court");
       form().trigger("submit");
 
-      cy.get('[role="status"]').should("have.text", "");
+      cy.get("@register.all").should("have.length", 0);
     });
   });
 

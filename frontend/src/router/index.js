@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
+import { useAuthStore } from "@/stores/auth";
 import HomeView from "@/views/HomeView.vue";
 
 const SITE_NAME = "Edena Plants";
@@ -44,6 +45,18 @@ const routes = [
     meta: { title: "Connexion" },
   },
   {
+    path: "/compte",
+    name: "account",
+    component: () => import("@/views/account/AccountView.vue"),
+    meta: { title: "Mon compte", requiresAuth: true },
+  },
+  {
+    path: "/admin",
+    name: "admin",
+    component: () => import("@/views/admin/AdminView.vue"),
+    meta: { title: "Administration", requiresAuth: true, requiresAdmin: true },
+  },
+  {
     path: "/:pathMatch(.*)*",
     name: "not-found",
     component: () => import("@/views/NotFoundView.vue"),
@@ -55,6 +68,23 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior: (to, from, savedPosition) => savedPosition ?? { top: 0 },
+});
+
+// Comfort only: a customer who bypasses this guard still gets nothing from the API.
+router.beforeEach(async (to) => {
+  const auth = useAuthStore();
+  await auth.restore();
+
+  if (to.meta.requiresAuth && !auth.isAuthenticated) {
+    return { name: "auth", query: { redirect: to.fullPath } };
+  }
+  if (to.meta.requiresAdmin && !auth.isAdmin) {
+    return { name: "account" };
+  }
+  if (to.name === "auth" && auth.isAuthenticated) {
+    return { name: "account" };
+  }
+  return true;
 });
 
 // Screen readers announce the document title: keep it in step with the page.

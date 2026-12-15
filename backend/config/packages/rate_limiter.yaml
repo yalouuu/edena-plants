@@ -1,0 +1,21 @@
+# Limits for public endpoints that write to the database.
+framework:
+    rate_limiter:
+        registration:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+
+when@test:
+    framework:
+        rate_limiter:
+            registration:
+                policy: sliding_window
+                limit: 3
+                interval: '1 hour'
+        cache:
+            pools:
+                # Separate from the development counters, and emptied before each test.
+                cache.rate_limiter:
+                    adapter: cache.adapter.filesystem
+                    public: true
