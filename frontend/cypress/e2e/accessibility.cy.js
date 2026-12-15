@@ -43,6 +43,8 @@ describe("Accessibility", () => {
   [
     ["customer", "/compte/commandes"],
     ["customer", "/compte/commandes/EP-0000000001"],
+    ["customer", "/compte/messages"],
+    ["customer", "/compte/messages/1"],
     ["customer", "/compte/informations"],
     ["customer", "/compte/adresses"],
     ["admin", "/admin"],

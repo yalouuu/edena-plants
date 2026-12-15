@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -32,7 +33,7 @@ class Message
         #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
         private Conversation $conversation,
         #[ORM\Column(type: Types::TEXT)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 5000)]
         private string $content,
         #[ORM\Column]
@@ -42,6 +43,7 @@ class Message
         $conversation->getMessages()->add($this);
     }
 
+    #[Groups(['conversation:item'])]
     public function getId(): ?int
     {
         return $this->id;
@@ -52,16 +54,19 @@ class Message
         return $this->conversation;
     }
 
+    #[Groups(['conversation:item'])]
     public function getContent(): string
     {
         return $this->content;
     }
 
+    #[Groups(['conversation:item'])]
     public function isFromShop(): bool
     {
         return $this->fromShop;
     }
 
+    #[Groups(['conversation:item'])]
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;

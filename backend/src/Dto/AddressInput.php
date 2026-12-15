@@ -12,15 +12,15 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class AddressInput
 {
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(normalizer: 'trim')]
     #[Assert\Length(min: 3, max: 100)]
     public string $street = '';
 
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(normalizer: 'trim')]
     #[Assert\Regex('/^\d{4,5}$/', message: 'Le code postal doit contenir 4 ou 5 chiffres.')]
     public string $postalCode = '';
 
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(normalizer: 'trim')]
     #[Assert\Length(max: 50)]
     public string $city = '';
 

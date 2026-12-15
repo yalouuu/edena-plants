@@ -32,11 +32,11 @@ class CareTip
 
     public function __construct(
         #[ORM\Column(length: 80)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 80)]
         private string $title,
         #[ORM\Column(type: Types::TEXT)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 2000)]
         private string $content,
         #[ORM\Column(length: 30)]

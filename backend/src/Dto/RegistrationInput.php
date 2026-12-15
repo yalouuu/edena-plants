@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 final class RegistrationInput
 {
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(normalizer: 'trim')]
     #[Assert\Email]
     #[Assert\Length(max: 180)]
     public string $email = '';
@@ -22,11 +22,11 @@ final class RegistrationInput
     #[StrongPassword]
     public string $password = '';
 
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(normalizer: 'trim')]
     #[Assert\Length(max: 50)]
     public string $firstName = '';
 
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(normalizer: 'trim')]
     #[Assert\Length(max: 50)]
     public string $lastName = '';
 }

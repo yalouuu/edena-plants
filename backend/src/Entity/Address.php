@@ -49,19 +49,19 @@ class Address
         #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
         private User $user,
         #[ORM\Column(length: 100)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(min: 3, max: 100)]
         private string $street,
         #[ORM\Column(length: 10)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 10)]
         private string $postalCode,
         #[ORM\Column(length: 50)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 50)]
         private string $city,
         #[ORM\Column(length: 2, options: ['fixed' => true])]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Country]
         private string $country = 'FR',
     ) {

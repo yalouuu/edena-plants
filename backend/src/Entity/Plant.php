@@ -69,7 +69,7 @@ class Plant
         #[Assert\NotNull]
         private PlantStatus $status,
         #[ORM\Column(type: Types::DECIMAL, precision: 8, scale: 2)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Regex('/^\d{1,6}(\.\d{1,2})?$/', message: 'Le prix doit être un montant positif avec deux décimales au plus.')]
         private string $price,
         #[ORM\Column(type: Types::SMALLINT)]
@@ -79,7 +79,7 @@ class Plant
         #[Assert\Range(min: 0, max: 100000)]
         private int $stock,
         #[ORM\Column(length: 255)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 255)]
         private string $summary,
     ) {

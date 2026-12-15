@@ -1,0 +1,15 @@
+{
+  "@context": "/api/contexts/Conversation",
+  "@id": "/api/me/conversations",
+  "@type": "Collection",
+  "totalItems": 1,
+  "member": [
+    {
+      "@id": "/api/me/conversations/15",
+      "@type": "Conversation",
+      "id": 15,
+      "createdAt": "2026-12-15T13:27:04+00:00",
+      "subject": "Question sur l’arrosage"
+    }
+  ]
+}

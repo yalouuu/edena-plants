@@ -80,6 +80,19 @@ const routes = [
         meta: { title: "Ma commande" },
       },
       {
+        path: "messages",
+        name: "account-conversations",
+        component: () => import("@/views/account/ConversationsView.vue"),
+        meta: { title: "Mes messages" },
+      },
+      {
+        path: "messages/:id(\\d+)",
+        name: "account-conversation",
+        component: () => import("@/views/account/ConversationView.vue"),
+        props: true,
+        meta: { title: "Ma conversation" },
+      },
+      {
         path: "informations",
         name: "account-profile",
         component: () => import("@/views/account/ProfileView.vue"),
