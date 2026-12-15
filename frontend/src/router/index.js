@@ -27,6 +27,14 @@ const routes = [
     meta: { title: "Précommande" },
   },
   {
+    // The pattern rejects anything but a number before any request is sent.
+    path: "/plantes/:id(\\d+)",
+    name: "plant",
+    component: () => import("@/views/PlantView.vue"),
+    props: true,
+    meta: { title: "Fiche plante" },
+  },
+  {
     path: "/contact",
     name: "contact",
     component: () => import("@/views/ContactView.vue"),

@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "photos": [
+    {
+      "id": 1,
+      "path": "/uploads/plants/monstera-starlight.webp",
+      "altText": "Monstera Starlight aux trois feuilles marbrées de crème, vue de dessus"
+    },
+    {
+      "id": 2,
+      "path": "/uploads/plants/monstera-starlight-large.webp",
+      "altText": "Monstera Starlight avec une feuille à moitié crème"
+    }
+  ],
+  "variety": {
+    "id": 1,
+    "name": "Monstera Starlight",
+    "species": {
+      "id": 1,
+      "name": "Monstera"
+    },
+    "description": "La Monstera Starlight se distingue par ses feuilles vert profond traversées de marbrures blanc crème. Chaque feuille porte un motif différent, ce qui rend chaque plante unique.\n\nEn grandissant, elle développe des découpes et des perforations. Elle apprécie une lumière vive sans soleil direct et un substrat aéré."
+  },
+  "status": {
+    "code": "available",
+    "label": "Disponible"
+  },
+  "price": "39.99",
+  "sizeCm": 15,
+  "stock": 8,
+  "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Feuillage panaché blanc crème sur fond vert profond."
+}

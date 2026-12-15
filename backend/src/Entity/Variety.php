@@ -4,13 +4,22 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\GetCollection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Cultivar of a species, for example "Monstera Bulbasaur".
  */
+#[ApiResource(
+    operations: [new GetCollection()],
+    normalizationContext: ['groups' => ['variety:read']],
+    order: ['name' => 'ASC'],
+    paginationEnabled: false,
+)]
 #[ORM\Entity]
 #[ORM\Table(name: 'variety')]
 class Variety
@@ -36,11 +45,13 @@ class Variety
     ) {
     }
 
+    #[Groups(['variety:read', 'plant:read'])]
     public function getId(): ?int
     {
         return $this->id;
     }
 
+    #[Groups(['variety:read', 'plant:read'])]
     public function getName(): string
     {
         return $this->name;
@@ -51,6 +62,7 @@ class Variety
         $this->name = $name;
     }
 
+    #[Groups(['variety:read', 'plant:read'])]
     public function getSpecies(): Species
     {
         return $this->species;
@@ -61,6 +73,7 @@ class Variety
         $this->species = $species;
     }
 
+    #[Groups(['plant:item'])]
     public function getDescription(): string
     {
         return $this->description;

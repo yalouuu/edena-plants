@@ -4,15 +4,38 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
+use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Product sold by the shop: a variety, in a given size, with its own price and stock.
  */
+#[ApiResource(
+    operations: [
+        new Get(normalizationContext: ['groups' => ['plant:read', 'plant:item']]),
+        new GetCollection(parameters: [
+            'status' => new QueryParameter(filter: new ExactFilter(), property: 'status.code'),
+            'species' => new QueryParameter(filter: new ExactFilter(), property: 'variety.species.id'),
+            'variety' => new QueryParameter(filter: new ExactFilter(), property: 'variety.id'),
+            'search' => new QueryParameter(filter: new PartialSearchFilter(), property: 'variety.name'),
+            'order[price]' => new QueryParameter(filter: new SortFilter(), property: 'price'),
+            'order[name]' => new QueryParameter(filter: new SortFilter(), property: 'variety.name'),
+            'order[createdAt]' => new QueryParameter(filter: new SortFilter(), property: 'createdAt'),
+        ]),
+    ],
+    normalizationContext: ['groups' => ['plant:read']],
+)]
 #[ORM\Entity]
 #[ORM\Table(name: 'plant')]
 class Plant
@@ -62,11 +85,13 @@ class Plant
         $this->photos = new ArrayCollection();
     }
 
+    #[Groups(['plant:read'])]
     public function getId(): ?int
     {
         return $this->id;
     }
 
+    #[Groups(['plant:read'])]
     public function getVariety(): Variety
     {
         return $this->variety;
@@ -77,6 +102,7 @@ class Plant
         $this->variety = $variety;
     }
 
+    #[Groups(['plant:read'])]
     public function getStatus(): PlantStatus
     {
         return $this->status;
@@ -88,6 +114,7 @@ class Plant
     }
 
     /** @return numeric-string */
+    #[Groups(['plant:read'])]
     public function getPrice(): string
     {
         return $this->price;
@@ -99,6 +126,7 @@ class Plant
         $this->price = $price;
     }
 
+    #[Groups(['plant:read'])]
     public function getSizeCm(): int
     {
         return $this->sizeCm;
@@ -109,6 +137,7 @@ class Plant
         $this->sizeCm = $sizeCm;
     }
 
+    #[Groups(['plant:read'])]
     public function getStock(): int
     {
         return $this->stock;
@@ -119,6 +148,7 @@ class Plant
         $this->stock = $stock;
     }
 
+    #[Groups(['plant:read'])]
     public function getSummary(): string
     {
         return $this->summary;
@@ -135,6 +165,7 @@ class Plant
     }
 
     /** @return Collection<int, PlantPhoto> */
+    #[Groups(['plant:read'])]
     public function getPhotos(): Collection
     {
         return $this->photos;

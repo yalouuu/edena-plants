@@ -2,6 +2,7 @@ const PAGES = [
   "/",
   "/conseils",
   "/boutique",
+  "/plantes/1",
   "/precommande",
   "/contact",
   "/panier",
@@ -15,12 +16,16 @@ const SCREENS = [
 ];
 
 describe("Accessibility", () => {
+  beforeEach(() => cy.stubCatalogue());
+
   SCREENS.forEach(({ name, width, height }) => {
     PAGES.forEach((page) => {
       it(`has no violation on ${page} (${name})`, () => {
         cy.viewport(width, height);
         cy.visit(page);
         cy.get("main h1").should("be.visible");
+        // The audit must read the content, not the loading message.
+        cy.get("main").should("not.contain.text", "Chargement en cours");
         cy.accessibilityViolations().should("deep.equal", []);
       });
     });

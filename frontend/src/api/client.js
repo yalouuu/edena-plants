@@ -31,12 +31,13 @@ export function setSessionExpiredHandler(handler) {
  * @param {string} method HTTP method
  * @param {string} path path after /api, with a leading slash
  * @param {object|FormData} [body] sent as JSON, or as a form when it contains a file
+ * @param {string} [accept] expected format of the answer
  * @returns {Promise<any>} decoded answer, or null when it is empty
  */
-export async function request(method, path, body) {
+export async function request(method, path, body, accept = "application/json") {
   const options = {
     method,
-    headers: { Accept: "application/json" },
+    headers: { Accept: accept },
     credentials: "same-origin",
   };
   if (body instanceof FormData) {
@@ -66,6 +67,19 @@ export async function request(method, path, body) {
     onSessionExpired();
   }
   throw toApiError(response.status, data);
+}
+
+/**
+ * Loads one page of a list, with the total needed by the pagination.
+ *
+ * @param {string} path path after /api
+ * @param {Record<string, string|number|undefined>} [filters] empty values are ignored
+ * @returns {Promise<{items: object[], total: number}>}
+ */
+export async function requestPage(path, filters = {}) {
+  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
+  const page = await request("GET", `${path}?${query}`, undefined, "application/ld+json");
+  return { items: page.member, total: page.totalItems };
 }
 
 function parseJson(text) {

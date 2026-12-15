@@ -1,0 +1,176 @@
+{
+  "@context": "/api/contexts/Plant",
+  "@id": "/api/plants",
+  "@type": "Collection",
+  "totalItems": 3,
+  "member": [
+    {
+      "@id": "/api/plants/1",
+      "@type": "Plant",
+      "id": 1,
+      "photos": [
+        {
+          "@type": "PlantPhoto",
+          "@id": "/api/.well-known/genid/d475c26e27f3fc8329ca",
+          "id": 1,
+          "path": "/uploads/plants/monstera-starlight.webp",
+          "altText": "Monstera Starlight aux trois feuilles marbrées de crème, vue de dessus"
+        },
+        {
+          "@type": "PlantPhoto",
+          "@id": "/api/.well-known/genid/5a53b1dcb509250a933f",
+          "id": 2,
+          "path": "/uploads/plants/monstera-starlight-large.webp",
+          "altText": "Monstera Starlight avec une feuille à moitié crème"
+        }
+      ],
+      "variety": {
+        "@id": "/api/varieties/1",
+        "@type": "Variety",
+        "id": 1,
+        "name": "Monstera Starlight",
+        "species": {
+          "@id": "/api/species/1",
+          "@type": "Species",
+          "id": 1,
+          "name": "Monstera"
+        }
+      },
+      "status": {
+        "@type": "PlantStatus",
+        "@id": "/api/.well-known/genid/b8be19105af58b448496",
+        "code": "available",
+        "label": "Disponible"
+      },
+      "price": "39.99",
+      "sizeCm": 15,
+      "stock": 8,
+      "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Feuillage panaché blanc crème sur fond vert profond."
+    },
+    {
+      "@id": "/api/plants/3",
+      "@type": "Plant",
+      "id": 3,
+      "photos": [
+        {
+          "@type": "PlantPhoto",
+          "@id": "/api/.well-known/genid/324e5aa53ffc5572a06a",
+          "id": 4,
+          "path": "/uploads/plants/monstera-white-monster.webp",
+          "altText": "Monstera White Monster aux feuilles finement mouchetées de blanc"
+        }
+      ],
+      "variety": {
+        "@id": "/api/varieties/2",
+        "@type": "Variety",
+        "id": 2,
+        "name": "Monstera White Monster",
+        "species": {
+          "@id": "/api/species/1",
+          "@type": "Species",
+          "id": 1,
+          "name": "Monstera"
+        }
+      },
+      "status": {
+        "@type": "PlantStatus",
+        "@id": "/api/.well-known/genid/b8be19105af58b448496",
+        "code": "available",
+        "label": "Disponible"
+      },
+      "price": "59.99",
+      "sizeCm": 15,
+      "stock": 3,
+      "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Panachure blanche spectaculaire, feuillage large et contrasté."
+    },
+    {
+      "@id": "/api/plants/2",
+      "@type": "Plant",
+      "id": 2,
+      "photos": [
+        {
+          "@type": "PlantPhoto",
+          "@id": "/api/.well-known/genid/c46f2f6f1170fb36c8cd",
+          "id": 3,
+          "path": "/uploads/plants/monstera-starlight-large.webp",
+          "altText": "Grande Monstera Starlight avec une feuille à moitié crème"
+        }
+      ],
+      "variety": {
+        "@id": "/api/varieties/1",
+        "@type": "Variety",
+        "id": 1,
+        "name": "Monstera Starlight",
+        "species": {
+          "@id": "/api/species/1",
+          "@type": "Species",
+          "id": 1,
+          "name": "Monstera"
+        }
+      },
+      "status": {
+        "@type": "PlantStatus",
+        "@id": "/api/.well-known/genid/b8be19105af58b448496",
+        "code": "available",
+        "label": "Disponible"
+      },
+      "price": "64.99",
+      "sizeCm": 25,
+      "stock": 1,
+      "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Grand format à la panachure marquée."
+    }
+  ],
+  "view": {
+    "@id": "/api/plants?order%5Bprice%5D=asc&status=available",
+    "@type": "PartialCollectionView"
+  },
+  "search": {
+    "@type": "IriTemplate",
+    "template": "/api/plants{?status,species,variety,search,order[price],order[name],order[createdAt]}",
+    "variableRepresentation": "BasicRepresentation",
+    "mapping": [
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "status",
+        "property": "status.code",
+        "required": false
+      },
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "species",
+        "property": "variety.species.id",
+        "required": false
+      },
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "variety",
+        "property": "variety.id",
+        "required": false
+      },
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "search",
+        "property": "variety.name",
+        "required": false
+      },
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "order[price]",
+        "property": "price",
+        "required": false
+      },
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "order[name]",
+        "property": "variety.name",
+        "required": false
+      },
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "order[createdAt]",
+        "property": "createdAt",
+        "required": false
+      }
+    ]
+  }
+}
