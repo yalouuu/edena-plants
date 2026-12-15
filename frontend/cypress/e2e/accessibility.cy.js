@@ -41,12 +41,15 @@ describe("Accessibility", () => {
   });
 
   [
-    ["customer", "/compte"],
+    ["customer", "/compte/informations"],
+    ["customer", "/compte/adresses"],
     ["admin", "/admin"],
   ].forEach(([role, page]) => {
     it(`has no violation on ${page} (${role})`, () => {
+      cy.stubAccount();
       cy.visitAs(role, page);
       cy.get("main h1").should("be.visible");
+      cy.get("main").should("not.contain.text", "Chargement en cours");
       cy.accessibilityViolations().should("deep.equal", []);
     });
   });
@@ -56,6 +59,13 @@ describe("Accessibility", () => {
       onBeforeLoad: ({ localStorage }) => localStorage.setItem("edena-cart", '{"1":2,"2":1}'),
     });
     cy.contains("Total estimé").should("be.visible");
+    cy.accessibilityViolations().should("deep.equal", []);
+  });
+
+  it("has no violation in a confirmation dialog", () => {
+    cy.visitAs("customer", "/compte/informations");
+    cy.contains("button", "Supprimer mon compte").click();
+    cy.get("dialog").should("be.visible");
     cy.accessibilityViolations().should("deep.equal", []);
   });
 

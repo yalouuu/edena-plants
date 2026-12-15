@@ -1,0 +1,4 @@
+[
+  { "id": 1, "street": "12 rue des Lilas", "postalCode": "35000", "city": "Rennes", "country": "FR" },
+  { "id": 7, "street": "Rue Haute 8", "postalCode": "1000", "city": "Bruxelles", "country": "BE" }
+]

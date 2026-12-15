@@ -124,6 +124,19 @@ class Order
         $this->status = $status;
     }
 
+    /** A closed order will not change any more: nothing is left to deliver. */
+    public function isClosed(): bool
+    {
+        return in_array($this->status->getCode(), [OrderStatus::DELIVERED, OrderStatus::CANCELLED], true);
+    }
+
+    /** Removes what identifies the customer. The town stays, for the statistics. */
+    public function anonymize(): void
+    {
+        $this->shippingName = 'Compte supprimé';
+        $this->shippingStreet = 'Adresse supprimée';
+    }
+
     /** @return numeric-string */
     public function getShippingCost(): string
     {

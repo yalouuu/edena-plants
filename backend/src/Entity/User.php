@@ -6,9 +6,14 @@ namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\Dto\AccountDeletionInput;
+use App\Dto\PasswordChangeInput;
 use App\Dto\RegistrationInput;
+use App\State\AccountDeletionProcessor;
 use App\State\CurrentUserProvider;
+use App\State\PasswordChangeProcessor;
 use App\State\RegistrationProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -36,6 +41,33 @@ use Symfony\Component\Validator\Constraints as Assert;
             uriVariables: [],
             security: "is_granted('ROLE_CUSTOMER')",
             provider: CurrentUserProvider::class,
+        ),
+        // Only the names can change: the email is the login, and the role is not writable.
+        new Patch(
+            uriTemplate: '/me',
+            uriVariables: [],
+            denormalizationContext: ['groups' => ['user:write']],
+            security: "is_granted('ROLE_CUSTOMER')",
+            // Without an identifier in the URL, API Platform would not load the account first.
+            read: true,
+            provider: CurrentUserProvider::class,
+        ),
+        new Post(
+            uriTemplate: '/me/password',
+            status: 204,
+            security: "is_granted('ROLE_CUSTOMER')",
+            input: PasswordChangeInput::class,
+            output: false,
+            processor: PasswordChangeProcessor::class,
+        ),
+        // A POST, because the confirmation needs a body and DELETE requests should not have one.
+        new Post(
+            uriTemplate: '/me/deletion',
+            status: 204,
+            security: "is_granted('ROLE_CUSTOMER')",
+            input: AccountDeletionInput::class,
+            output: false,
+            processor: AccountDeletionProcessor::class,
         ),
     ],
     normalizationContext: ['groups' => ['user:read']],
@@ -118,6 +150,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->firstName;
     }
 
+    #[Groups(['user:write'])]
     public function setFirstName(string $firstName): void
     {
         $this->firstName = $firstName;
@@ -129,6 +162,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->lastName;
     }
 
+    #[Groups(['user:write'])]
     public function setLastName(string $lastName): void
     {
         $this->lastName = $lastName;

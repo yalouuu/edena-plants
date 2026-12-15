@@ -56,7 +56,23 @@ const routes = [
     path: "/compte",
     name: "account",
     component: () => import("@/views/account/AccountView.vue"),
+    // Child routes inherit this rule.
     meta: { title: "Mon compte", requiresAuth: true },
+    redirect: { name: "account-profile" },
+    children: [
+      {
+        path: "informations",
+        name: "account-profile",
+        component: () => import("@/views/account/ProfileView.vue"),
+        meta: { title: "Mes informations" },
+      },
+      {
+        path: "adresses",
+        name: "account-addresses",
+        component: () => import("@/views/account/AddressesView.vue"),
+        meta: { title: "Mes adresses" },
+      },
+    ],
   },
   {
     path: "/admin",
