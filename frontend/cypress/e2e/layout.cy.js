@@ -76,4 +76,17 @@ describe("Layout and navigation", () => {
     });
     cy.then(() => emulate([]));
   });
+
+  it("keeps the footer out of sight while a page loads", () => {
+    cy.viewport("iphone-x");
+    cy.intercept("GET", "/api/plants/1", { delay: 1500, fixture: "plant.json" });
+    cy.visit("/plantes/1");
+    cy.contains("Chargement en cours...").should("be.visible");
+
+    // Otherwise it jumps down when the content arrives, under the finger of the visitor.
+    cy.window().then((window) => {
+      const footer = window.document.querySelector("footer");
+      expect(footer.getBoundingClientRect().top).to.be.at.least(window.innerHeight);
+    });
+  });
 });

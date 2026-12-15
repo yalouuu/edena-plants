@@ -16,7 +16,8 @@ import SiteHeader from "@/components/SiteHeader.vue";
 
     <SiteHeader />
 
-    <main id="main-content" tabindex="-1" class="grow outline-none">
+    <!-- As high as the screen, so the footer does not jump when the content arrives -->
+    <main id="main-content" tabindex="-1" class="min-h-screen grow outline-none">
       <RouterView />
     </main>
 

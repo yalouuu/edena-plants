@@ -132,4 +132,18 @@ final class CatalogueTest extends ApiTestCase
 
         return (int) $plant->getId();
     }
+
+    public function testAVisitorCannotLoadTheWholeCatalogueAtOnce(): void
+    {
+        $model = $this->entityManager()->getRepository(Plant::class)->findOneBy(['stock' => 10]);
+        self::assertInstanceOf(Plant::class, $model);
+        for ($index = 0; $index < 60; ++$index) {
+            $this->entityManager()->persist(new Plant($model->getVariety(), $model->getStatus(), '10.00', 15, 1, 'Summary'));
+        }
+        $this->entityManager()->flush();
+
+        // A huge page would let anyone slow down the server.
+        self::assertCount(50, $this->api('GET', '/plants?itemsPerPage=100000'));
+        self::assertCount(12, $this->api('GET', '/plants'));
+    }
 }

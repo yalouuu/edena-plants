@@ -16,8 +16,8 @@ const stepNumber = (index) => String(index + 1).padStart(2, "0");
   <section class="bg-forest px-5 py-12 text-cream">
     <PageTitle>À la réception</PageTitle>
 
-    <!-- The loading and error texts are dark, so they need a light background here. -->
-    <div :class="{ 'mx-auto mt-10 max-w-xl rounded-lg bg-cream text-ink': isLoading || error }">
+    <!-- The error text is dark, so it needs a light background here. -->
+    <div :class="{ 'mx-auto mt-10 max-w-xl rounded-lg bg-cream text-ink': error }">
       <RequestState :is-loading="isLoading" :error="error" @retry="load">
         <ol class="mx-auto mt-10 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
           <li

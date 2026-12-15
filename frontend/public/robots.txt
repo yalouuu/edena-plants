@@ -1,0 +1,7 @@
+# The personal pages have no interest for a search engine.
+User-agent: *
+Disallow: /admin
+Disallow: /api
+Disallow: /commande
+Disallow: /compte
+Disallow: /panier
