@@ -33,7 +33,8 @@ security:
                 password_path: password
                 success_handler: lexik_jwt_authentication.handler.authentication_success
                 failure_handler: lexik_jwt_authentication.handler.authentication_failure
-            jwt: ~
+            jwt:
+                authenticator: App\Security\SessionAuthenticator
 
     # Second barrier: each API operation also declares its own rule.
     access_control:

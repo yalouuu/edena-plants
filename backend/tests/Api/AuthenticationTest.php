@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Api;
 
 use App\DataFixtures\AppFixtures;
+use Symfony\Component\BrowserKit\Cookie;
 
 final class AuthenticationTest extends ApiTestCase
 {
@@ -102,5 +103,34 @@ final class AuthenticationTest extends ApiTestCase
         $this->client->request('GET', '/api/me', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$unsigned]);
 
         self::assertResponseStatusCodeSame(401);
+    }
+
+    public function testAnInvalidSessionDoesNotBlockThePublicPages(): void
+    {
+        // For example after the keys were renewed.
+        $this->client->getCookieJar()->set(new Cookie('BEARER', 'signed.with.old-keys', path: '/api', domain: 'localhost'));
+
+        $this->api('GET', '/plants');
+        self::assertResponseIsSuccessful();
+        $this->api('GET', '/me');
+        self::assertResponseStatusCodeSame(401);
+        $this->api('GET', '/admin/orders');
+        self::assertResponseStatusCodeSame(401);
+
+        $this->login(AppFixtures::CUSTOMER_EMAIL);
+        self::assertResponseIsSuccessful();
+        $this->api('GET', '/me');
+        self::assertResponseIsSuccessful();
+    }
+
+    public function testABannedCustomerStillSeesTheShop(): void
+    {
+        $this->login(AppFixtures::CUSTOMER_EMAIL);
+        $this->findUser(AppFixtures::CUSTOMER_EMAIL)->ban();
+        $this->entityManager()->flush();
+
+        $this->api('GET', '/plants');
+
+        self::assertResponseIsSuccessful();
     }
 }
