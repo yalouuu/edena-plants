@@ -65,6 +65,13 @@ Cypress.Commands.add("stubCatalogue", () => {
   cy.intercept("GET", "/api/varieties", { fixture: "varieties.json" });
 });
 
+/** Simulates the back office with answers recorded from the real API. */
+Cypress.Commands.add("stubBackOffice", () => {
+  cy.intercept("GET", "/api/admin/plants?*", { fixture: "admin-plants.json" }).as("adminPlants");
+  cy.intercept("GET", /\/api\/admin\/plants\/\d+$/, { fixture: "admin-plant.json" });
+  cy.intercept("GET", "/api/admin/varieties", { fixture: "admin-varieties.json" });
+});
+
 /** Simulates the personal data of a customer. */
 Cypress.Commands.add("stubAccount", () => {
   cy.intercept("GET", "/api/me/addresses", { fixture: "addresses.json" }).as("addresses");

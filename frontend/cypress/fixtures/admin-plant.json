@@ -1,0 +1,43 @@
+{
+  "@id": "/api/plants/71",
+  "@type": "Plant",
+  "id": 1,
+  "photos": [
+    {
+      "@id": "/api/plant_photos/71",
+      "@type": "PlantPhoto",
+      "id": 71,
+      "path": "/uploads/plants/monstera-starlight.webp",
+      "altText": "Monstera Starlight aux trois feuilles marbrées de crème, vue de dessus"
+    },
+    {
+      "@id": "/api/plant_photos/72",
+      "@type": "PlantPhoto",
+      "id": 72,
+      "path": "/uploads/plants/monstera-starlight-large.webp",
+      "altText": "Monstera Starlight avec une feuille à moitié crème"
+    }
+  ],
+  "variety": {
+    "@id": "/api/variety2s/57",
+    "@type": "Variety2",
+    "id": 3,
+    "name": "Monstera Starlight",
+    "species": {
+      "@id": "/api/species/29",
+      "@type": "Species",
+      "id": 29,
+      "name": "Monstera"
+    }
+  },
+  "status": {
+    "@type": "PlantStatus",
+    "@id": "/api/.well-known/genid/b9ff9189f75ffb23aba0",
+    "code": "available",
+    "label": "Disponible"
+  },
+  "price": "39.99",
+  "sizeCm": 15,
+  "stock": 7,
+  "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Feuillage panaché blanc crème sur fond vert profond."
+}

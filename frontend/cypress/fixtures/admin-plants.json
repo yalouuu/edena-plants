@@ -1,0 +1,206 @@
+{
+  "@context": "/api/contexts/Plant2",
+  "@id": "/api/admin/plants",
+  "@type": "Collection",
+  "totalItems": 5,
+  "member": [
+    {
+      "@id": "/api/plants/75",
+      "@type": "Plant",
+      "id": 5,
+      "photos": [],
+      "variety": {
+        "@id": "/api/variety2s/60",
+        "@type": "Variety2",
+        "id": 1,
+        "name": "Alocasia Black Velvet",
+        "species": {
+          "@id": "/api/species/30",
+          "@type": "Species",
+          "id": 30,
+          "name": "Alocasia"
+        }
+      },
+      "status": {
+        "@type": "PlantStatus",
+        "@id": "/api/.well-known/genid/1f1329ee4d0612559b73",
+        "code": "acclimating",
+        "label": "En acclimatation"
+      },
+      "price": "29.99",
+      "sizeCm": 10,
+      "stock": 0,
+      "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Feuilles veloutées presque noires."
+    },
+    {
+      "@id": "/api/plants/74",
+      "@type": "Plant",
+      "id": 4,
+      "photos": [
+        {
+          "@id": "/api/plant_photos/75",
+          "@type": "PlantPhoto",
+          "id": 75,
+          "path": "/uploads/plants/monstera-bulbasaur.webp",
+          "altText": "Monstera Bulbasaur aux feuilles vert foncé avec une jeune pousse dressée"
+        }
+      ],
+      "variety": {
+        "@id": "/api/variety2s/59",
+        "@type": "Variety2",
+        "id": 2,
+        "name": "Monstera Bulbasaur",
+        "species": {
+          "@id": "/api/species/29",
+          "@type": "Species",
+          "id": 29,
+          "name": "Monstera"
+        }
+      },
+      "status": {
+        "@type": "PlantStatus",
+        "@id": "/api/.well-known/genid/37b21320a869603b2220",
+        "code": "pre_order",
+        "label": "Précommande"
+      },
+      "price": "49.99",
+      "sizeCm": 15,
+      "stock": 10,
+      "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Feuillage vert intense, variété de collection."
+    },
+    {
+      "@id": "/api/plants/73",
+      "@type": "Plant",
+      "id": 3,
+      "photos": [
+        {
+          "@id": "/api/plant_photos/74",
+          "@type": "PlantPhoto",
+          "id": 74,
+          "path": "/uploads/plants/monstera-white-monster.webp",
+          "altText": "Monstera White Monster aux feuilles finement mouchetées de blanc"
+        }
+      ],
+      "variety": {
+        "@id": "/api/variety2s/58",
+        "@type": "Variety2",
+        "id": 4,
+        "name": "Monstera White Monster",
+        "species": {
+          "@id": "/api/species/29",
+          "@type": "Species",
+          "id": 29,
+          "name": "Monstera"
+        }
+      },
+      "status": {
+        "@type": "PlantStatus",
+        "@id": "/api/.well-known/genid/b9ff9189f75ffb23aba0",
+        "code": "available",
+        "label": "Disponible"
+      },
+      "price": "59.99",
+      "sizeCm": 15,
+      "stock": 3,
+      "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Panachure blanche spectaculaire, feuillage large et contrasté."
+    },
+    {
+      "@id": "/api/plants/72",
+      "@type": "Plant",
+      "id": 2,
+      "photos": [
+        {
+          "@id": "/api/plant_photos/73",
+          "@type": "PlantPhoto",
+          "id": 73,
+          "path": "/uploads/plants/monstera-starlight-large.webp",
+          "altText": "Grande Monstera Starlight avec une feuille à moitié crème"
+        }
+      ],
+      "variety": {
+        "@id": "/api/variety2s/57",
+        "@type": "Variety2",
+        "id": 3,
+        "name": "Monstera Starlight",
+        "species": {
+          "@id": "/api/species/29",
+          "@type": "Species",
+          "id": 29,
+          "name": "Monstera"
+        }
+      },
+      "status": {
+        "@type": "PlantStatus",
+        "@id": "/api/.well-known/genid/b9ff9189f75ffb23aba0",
+        "code": "available",
+        "label": "Disponible"
+      },
+      "price": "64.99",
+      "sizeCm": 25,
+      "stock": 1,
+      "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Grand format à la panachure marquée."
+    },
+    {
+      "@id": "/api/plants/71",
+      "@type": "Plant",
+      "id": 1,
+      "photos": [
+        {
+          "@id": "/api/plant_photos/71",
+          "@type": "PlantPhoto",
+          "id": 71,
+          "path": "/uploads/plants/monstera-starlight.webp",
+          "altText": "Monstera Starlight aux trois feuilles marbrées de crème, vue de dessus"
+        },
+        {
+          "@id": "/api/plant_photos/72",
+          "@type": "PlantPhoto",
+          "id": 72,
+          "path": "/uploads/plants/monstera-starlight-large.webp",
+          "altText": "Monstera Starlight avec une feuille à moitié crème"
+        }
+      ],
+      "variety": {
+        "@id": "/api/variety2s/57",
+        "@type": "Variety2",
+        "id": 3,
+        "name": "Monstera Starlight",
+        "species": {
+          "@id": "/api/species/29",
+          "@type": "Species",
+          "id": 29,
+          "name": "Monstera"
+        }
+      },
+      "status": {
+        "@type": "PlantStatus",
+        "@id": "/api/.well-known/genid/b9ff9189f75ffb23aba0",
+        "code": "available",
+        "label": "Disponible"
+      },
+      "price": "39.99",
+      "sizeCm": 15,
+      "stock": 7,
+      "summary": "Plante issue de culture in vitro, 100 % saine et sans parasite. Feuillage panaché blanc crème sur fond vert profond."
+    }
+  ],
+  "search": {
+    "@type": "IriTemplate",
+    "template": "/api/admin/plants{?status,search}",
+    "variableRepresentation": "BasicRepresentation",
+    "mapping": [
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "status",
+        "property": "status.code",
+        "required": false
+      },
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "search",
+        "property": "variety.name",
+        "required": false
+      }
+    ]
+  }
+}

@@ -1,25 +1,17 @@
 <script setup>
-import { computed, ref } from "vue";
+import { ref, watch } from "vue";
 import { RouterLink } from "vue-router";
 import { requestPage } from "@/api/client";
+import PaginationNav from "@/components/ui/PaginationNav.vue";
 import RequestState from "@/components/ui/RequestState.vue";
 import { useRequest } from "@/composables/useRequest";
 import { formatDate, formatPrice } from "@/utils/format";
-
-const PAGE_SIZE = 12;
 
 const page = ref(1);
 const { data, error, isLoading, load } = useRequest(() =>
   requestPage("/me/orders", { page: page.value }),
 );
-load();
-
-const pageCount = computed(() => Math.ceil((data.value?.total ?? 0) / PAGE_SIZE));
-
-function open(number) {
-  page.value = number;
-  load();
-}
+watch(page, load, { immediate: true });
 </script>
 
 <template>
@@ -53,14 +45,6 @@ function open(number) {
       </li>
     </ul>
 
-    <nav v-if="pageCount > 1" aria-label="Pagination" class="mt-8 flex items-center gap-4">
-      <button type="button" class="btn-plain" :disabled="page === 1" @click="open(page - 1)">
-        Précédent
-      </button>
-      <span>Page {{ page }} sur {{ pageCount }}</span>
-      <button type="button" class="btn-plain" :disabled="page >= pageCount" @click="open(page + 1)">
-        Suivant
-      </button>
-    </nav>
+    <PaginationNav v-model:page="page" :total="data?.total" />
   </RequestState>
 </template>

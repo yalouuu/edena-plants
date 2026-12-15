@@ -8,36 +8,31 @@ use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Extension\QueryItemExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\Operation;
+use App\Api\BackOffice;
 use App\Entity\Plant;
 use App\Entity\PlantStatus;
-use App\Entity\Role;
 use Doctrine\ORM\QueryBuilder;
-use Symfony\Bundle\SecurityBundle\Security;
 
 /**
- * Hides acclimating and archived plants from everyone except administrators.
+ * Hides acclimating and archived plants from the shop. Only the back office (/admin) shows them.
  *
  * The rule is added to the SQL query itself, so it covers the lists, the searches and the direct links.
  */
 final readonly class VisiblePlantExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
-    public function __construct(private Security $security)
-    {
-    }
-
     public function applyToCollection(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, ?Operation $operation = null, array $context = []): void
     {
-        $this->restrict($queryBuilder, $queryNameGenerator, $resourceClass);
+        $this->restrict($queryBuilder, $queryNameGenerator, $resourceClass, $operation);
     }
 
     public function applyToItem(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, array $identifiers, ?Operation $operation = null, array $context = []): void
     {
-        $this->restrict($queryBuilder, $queryNameGenerator, $resourceClass);
+        $this->restrict($queryBuilder, $queryNameGenerator, $resourceClass, $operation);
     }
 
-    private function restrict(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass): void
+    private function restrict(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, ?Operation $operation): void
     {
-        if (Plant::class !== $resourceClass || $this->security->isGranted(Role::ADMIN)) {
+        if (Plant::class !== $resourceClass || BackOffice::contains($operation)) {
             return;
         }
 

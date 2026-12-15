@@ -1,6 +1,6 @@
 <script setup>
 /**
- * Asks for a confirmation before an action that cannot be undone.
+ * Small window above the page, mostly to confirm an action that cannot be undone.
  *
  * The native dialog element keeps the keyboard focus inside, closes with Escape and gives the
  * focus back to the button that opened it.
@@ -11,6 +11,8 @@ defineProps({
   title: { type: String, required: true },
   confirmLabel: { type: String, default: "Supprimer" },
   isPending: { type: Boolean, default: false },
+  // True for a form that destroys nothing: the button is not red.
+  isSafe: { type: Boolean, default: false },
 });
 const emit = defineEmits(["confirm"]);
 
@@ -34,7 +36,13 @@ defineExpose({
       <slot />
       <div class="flex flex-wrap justify-end gap-3">
         <button type="button" class="btn-plain" @click="dialog.close()">Annuler</button>
-        <button type="submit" class="btn-danger" :disabled="isPending">{{ confirmLabel }}</button>
+        <button
+          type="submit"
+          :class="isSafe ? 'btn-brand' : 'btn-danger'"
+          :disabled="isPending"
+        >
+          {{ confirmLabel }}
+        </button>
       </div>
     </form>
   </dialog>

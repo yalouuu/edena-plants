@@ -73,9 +73,11 @@ describe("Session", () => {
   });
 
   it("opens the back office for administrators", () => {
+    cy.stubBackOffice();
     cy.visitAs("admin", "/admin");
 
-    cy.get("main h1").should("have.text", "Administration");
+    cy.location("pathname").should("eq", "/admin/plantes");
+    cy.get("main h1").should("have.text", "Plantes");
     cy.get("header").should("contain.text", "Admin");
   });
 

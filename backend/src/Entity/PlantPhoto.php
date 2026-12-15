@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use App\State\DeletionProcessor;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -12,6 +15,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  * Picture of a plant. The first position is the cover shown in the catalogue.
  */
+#[ApiResource(operations: [
+    new Delete(uriTemplate: '/admin/photos/{id}', security: "is_granted('ROLE_ADMIN')", processor: DeletionProcessor::class),
+])]
 #[ORM\Entity]
 #[ORM\Table(name: 'plant_photo')]
 class PlantPhoto
