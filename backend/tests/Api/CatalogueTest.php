@@ -101,6 +101,16 @@ final class CatalogueTest extends ApiTestCase
         self::assertCount(4, $this->api('GET', '/varieties'));
     }
 
+    public function testItListsTheCareTipsInOrder(): void
+    {
+        $tips = $this->api('GET', '/care_tips');
+
+        self::assertCount(6, $tips);
+        self::assertSame([1, 2, 3, 4, 5, 6], array_column($tips, 'position'));
+        self::assertNotEmpty($tips[0]['title']);
+        self::assertNotEmpty($tips[0]['content']);
+    }
+
     public function testItReturnsTheTotalForThePagination(): void
     {
         $this->client->request('GET', '/api/plants', server: ['HTTP_ACCEPT' => 'application/ld+json']);

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "title": "Déballez immédiatement",
+    "content": "Ouvrez le colis dès réception. Les plantes ne supportent pas l’obscurité prolongée. Retirez délicatement tous les matériaux d’emballage.",
+    "icon": "package",
+    "position": 1
+  },
+  {
+    "id": 2,
+    "title": "Vérifiez l’arrosage",
+    "content": "Contrôlez le substrat au toucher. S’il est très sec, arrosez légèrement. Évitez un arrosage excessif, qui favorise la pourriture des racines.",
+    "icon": "droplet",
+    "position": 2
+  },
+  {
+    "id": 3,
+    "title": "Humidité",
+    "content": "Pour recréer une ambiance tropicale, placez votre plante dans une serre ou sous une bouteille percée.",
+    "icon": "waves",
+    "position": 3
+  },
+  {
+    "id": 4,
+    "title": "Lumière",
+    "content": "Placez votre plante à un endroit lumineux, sans soleil direct, ou sous une lampe horticole.",
+    "icon": "sun",
+    "position": 4
+  },
+  {
+    "id": 5,
+    "title": "Adaptation",
+    "content": "Ne rempotez pas immédiatement, pour éviter tout stress. Laissez la plante s’adapter à son nouvel environnement pendant plusieurs semaines.",
+    "icon": "leaf",
+    "position": 5
+  },
+  {
+    "id": 6,
+    "title": "Température stable",
+    "content": "Évitez les courants d’air et les écarts thermiques. La plupart de nos plantes tropicales apprécient 20 à 25 °C en toutes saisons.",
+    "icon": "thermometer",
+    "position": 6
+  }
+]
