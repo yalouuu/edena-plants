@@ -1,0 +1,18 @@
+# API Platform configuration. The interactive documentation is served on /api.
+api_platform:
+    title: Edena Plants API
+    description: REST API of the Edena Plants online shop.
+    version: 1.0.0
+    formats:
+        jsonld: ['application/ld+json']
+        json: ['application/json']
+    docs_formats:
+        jsonld: ['application/ld+json']
+        jsonopenapi: ['application/vnd.openapi+json']
+        html: ['text/html']
+    defaults:
+        # Authentication relies on signed tokens: no server side session.
+        stateless: true
+        pagination_items_per_page: 12
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']

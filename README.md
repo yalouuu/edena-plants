@@ -44,3 +44,27 @@ The user interface is in French. Code, database and documentation are in English
 - One GitHub issue and one branch per feature, merged through a pull request.
 - Every feature ships with its tests: Cypress for the front end, PHPUnit for the API.
 - GitHub Actions must be green before merging.
+
+## API
+
+```sh
+cd backend
+composer install
+```
+
+Create `backend/.env.local` with your own `APP_SECRET`, `JWT_PASSPHRASE` and `DATABASE_URL`
+(same password as `MYSQL_PASSWORD` in the root `.env`), and `backend/.env.test.local` with the
+last two. Then:
+
+```sh
+php bin/console lexik:jwt:generate-keypair
+symfony serve --no-tls --port=8001
+```
+
+The interactive documentation is available on <http://localhost:8001/api>.
+
+| Command | Purpose |
+| --- | --- |
+| `composer test` | PHPUnit test suite |
+| `composer stan` | PHPStan static analysis (level 8) |
+| `composer lint` | Coding standard check |
