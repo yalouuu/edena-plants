@@ -1,0 +1,63 @@
+describe("Layout and navigation", () => {
+  it("applies Tailwind margins, font weights and the brand fonts", () => {
+    cy.visit("/connexion");
+
+    // Regression test: an unlayered CSS reset used to cancel these utilities.
+    cy.get("main h1").should("have.css", "margin-bottom", "24px");
+    cy.get('main button[type="submit"]').should("have.css", "font-weight", "600");
+    cy.get("main h1").should("have.css", "font-family").and("include", "Libre Baskerville");
+    cy.document()
+      .then((document) => document.fonts.ready)
+      .then((fonts) => {
+        const loaded = [...fonts].filter((font) => font.status === "loaded").map((f) => f.family);
+        expect(loaded.join()).to.include("Poppins").and.to.include("Libre Baskerville");
+      });
+  });
+
+  it("sets the language and the title of each page", () => {
+    cy.visit("/");
+    cy.get("html").should("have.attr", "lang", "fr");
+    cy.title().should("eq", "Accueil | Edena Plants");
+
+    cy.get("header").contains("a", "Boutique").click();
+    cy.location("pathname").should("eq", "/boutique");
+    cy.title().should("eq", "Boutique | Edena Plants");
+  });
+
+  it("shows a helpful page for unknown addresses", () => {
+    cy.visit("/adresse-inconnue");
+    cy.get("main h1").should("have.text", "Page introuvable");
+    cy.contains("main a", "Retour à l’accueil").click();
+    cy.location("pathname").should("eq", "/");
+  });
+
+  describe("On a phone", () => {
+    beforeEach(() => {
+      cy.viewport(375, 812);
+      cy.visit("/");
+    });
+
+    it("opens the menu, then closes it after a navigation", () => {
+      cy.get("#mobile-menu").should("not.be.visible");
+      cy.get('[aria-label="Ouvrir le menu"]').click();
+      cy.get('[aria-label="Fermer le menu"]').should("have.attr", "aria-expanded", "true");
+
+      cy.get("#mobile-menu").contains("a", "Contact").click();
+      cy.location("pathname").should("eq", "/contact");
+      cy.get("#mobile-menu").should("not.be.visible");
+    });
+
+    it("closes the menu with the Escape key", () => {
+      cy.get('[aria-label="Ouvrir le menu"]').click();
+      cy.get("#mobile-menu").should("be.visible");
+      cy.get('[aria-label="Fermer le menu"]').type("{esc}");
+      cy.get("#mobile-menu").should("not.be.visible");
+    });
+
+    it("never scrolls sideways", () => {
+      cy.document().then(({ documentElement }) => {
+        expect(documentElement.scrollWidth).to.be.at.most(documentElement.clientWidth);
+      });
+    });
+  });
+});

@@ -25,6 +25,14 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.node } },
   },
 
+  {
+    name: "app/cypress",
+    files: ["cypress/**/*.js"],
+    languageOptions: {
+      globals: { ...globals.mocha, cy: "readonly", Cypress: "readonly", expect: "readonly" },
+    },
+  },
+
   js.configs.recommended,
   ...pluginVue.configs["flat/essential"],
 

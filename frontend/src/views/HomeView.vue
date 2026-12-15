@@ -1,5 +1,6 @@
 <template>
-    <p class="mt-4 text-[#173b25]">
-      La page d'accueil sera bientôt disponible.
-    </p>
+  <section class="mx-auto max-w-5xl px-5 py-16 text-center">
+    <h1 class="mb-4 text-2xl">Edena Plants</h1>
+    <p>Cette page sera bientôt disponible.</p>
+  </section>
 </template>
