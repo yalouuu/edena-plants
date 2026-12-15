@@ -4,7 +4,8 @@
  * Runs the axe accessibility audit on the current page: WCAG 2.2 A and AA, plus the AAA contrast
  * rule because AAA contrast is a goal of the project.
  *
- * Yields one readable line per violation. The assertion stays in the test: Cypress ignores the
+ * Contrasts that axe cannot measure are reported too: it lists them apart, so ignoring them would
+ * hide a possible problem. Yields one readable line per violation. The assertion stays in the test: Cypress ignores the
  * ones placed after an "await".
  */
 Cypress.Commands.add("accessibilityViolations", () =>
@@ -17,8 +18,8 @@ Cypress.Commands.add("accessibilityViolations", () =>
           runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],
           rules: { "color-contrast-enhanced": { enabled: true } },
         })
-        .then(({ violations }) =>
-          violations.map(
+        .then(({ violations, incomplete }) =>
+          [...violations, ...incomplete.filter(({ id }) => id.startsWith("color-contrast"))].map(
             ({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(" ")).join(", ")}`,
           ),
         );

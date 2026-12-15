@@ -25,6 +25,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         new Get(normalizationContext: ['groups' => ['plant:read', 'plant:item']]),
         new GetCollection(parameters: [
+            // Used by the cart: ?id[]=1&id[]=2
+            'id' => new QueryParameter(filter: new ExactFilter(), property: 'id'),
             'status' => new QueryParameter(filter: new ExactFilter(), property: 'status.code'),
             'species' => new QueryParameter(filter: new ExactFilter(), property: 'variety.species.id'),
             'variety' => new QueryParameter(filter: new ExactFilter(), property: 'variety.id'),

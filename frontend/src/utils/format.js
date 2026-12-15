@@ -6,3 +6,6 @@ export const formatPrice = (amount) => priceFormat.format(Number(amount));
 
 /** @param {string} isoDate */
 export const formatDate = (isoDate) => dateFormat.format(new Date(isoDate));
+
+/** Full name of a plant: the same variety is sold in several sizes. */
+export const plantLabel = ({ variety, sizeCm }) => `${variety.name} ${sizeCm} cm`;

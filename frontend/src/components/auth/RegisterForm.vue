@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from "vue";
+import { Check, X } from "@lucide/vue";
 import { isValidEmail, PASSWORD_RULES } from "@/utils/validation";
 import PasswordField from "@/components/form/PasswordField.vue";
 import TextField from "@/components/form/TextField.vue";
@@ -129,9 +130,10 @@ function submit() {
         <li
           v-for="rule in passwordRules"
           :key="rule.id"
+          class="flex items-center gap-2"
           :class="rule.isMet ? 'font-semibold text-forest' : 'text-ink/75'"
         >
-          <span aria-hidden="true">{{ rule.isMet ? "✓" : "✗" }}</span>
+          <component :is="rule.isMet ? Check : X" class="size-4 shrink-0" aria-hidden="true" />
           {{ rule.label }}
           <span class="sr-only">{{ rule.isMet ? "(validé)" : "(manquant)" }}</span>
         </li>

@@ -73,11 +73,15 @@ export async function request(method, path, body, accept = "application/json") {
  * Loads one page of a list, with the total needed by the pagination.
  *
  * @param {string} path path after /api
- * @param {Record<string, string|number|undefined>} [filters] empty values are ignored
+ * @param {Record<string, string|number|string[]|undefined>} [filters] empty values are ignored
  * @returns {Promise<{items: object[], total: number}>}
  */
 export async function requestPage(path, filters = {}) {
-  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
+  const query = new URLSearchParams(
+    Object.entries(filters)
+      .flatMap(([key, value]) => [value].flat().map((item) => [key, item]))
+      .filter(([, value]) => value),
+  );
   const page = await request("GET", `${path}?${query}`, undefined, "application/ld+json");
   return { items: page.member, total: page.totalItems };
 }

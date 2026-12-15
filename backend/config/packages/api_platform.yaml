@@ -14,5 +14,8 @@ api_platform:
         # Authentication relies on signed tokens: no server side session.
         stateless: true
         pagination_items_per_page: 12
+        # ?itemsPerPage= is allowed, with a limit so nobody can ask for the whole database.
+        pagination_client_items_per_page: true
+        pagination_maximum_items_per_page: 50
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']
