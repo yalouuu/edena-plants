@@ -1,13 +1,25 @@
 <script setup>
-import { RouterView } from 'vue-router'
-import NavBar from '@/components/nav-bar.vue'
-import Footer_ from './components/footer_.vue';
+import { RouterView } from "vue-router";
+import SiteFooter from "@/components/SiteFooter.vue";
+import SiteHeader from "@/components/SiteHeader.vue";
 </script>
 
 <template>
-  <NavBar />
+  <div class="flex min-h-screen flex-col">
+    <!-- Lets keyboard users jump over the navigation -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-lg focus:bg-cream focus:p-3"
+    >
+      Aller au contenu principal
+    </a>
 
-  <RouterView />
+    <SiteHeader />
 
-  <Footer_ />
+    <main id="main-content" tabindex="-1" class="grow outline-none">
+      <RouterView />
+    </main>
+
+    <SiteFooter />
+  </div>
 </template>

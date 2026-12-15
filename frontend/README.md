@@ -1,44 +1,30 @@
-# EdanaPlants
+# Edena Plants front end
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 single page application, built with Vite, Tailwind CSS 4 and daisyUI 5.
 
-## Recommended IDE Setup
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server on <http://localhost:5173> |
+| `npm run build` | Production build in `dist/` |
+| `npm run lint` | Check the code with oxlint and ESLint |
+| `npm run fix` | Fix what can be fixed automatically |
+| `npm run test:e2e` | Build, then run the Cypress tests |
+| `npm run cypress:open` | Open Cypress (start the development server first) |
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Structure
 
-## Recommended Browser Setup
+| Folder | Content |
+| --- | --- |
+| `src/views` | One component per page |
+| `src/components` | Reusable components, grouped by feature |
+| `src/router` | Routes and page titles |
+| `src/utils` | Functions without any interface |
+| `src/assets/main.css` | Brand theme: colours, fonts and shared classes |
+| `cypress/e2e` | End-to-end tests |
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Conventions
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+- Text shown to visitors is in French. Code, comments and tests are in English.
+- Custom CSS stays inside a `@layer`: unlayered rules override every Tailwind utility.
+- `/api` and `/uploads` are forwarded to the Symfony API (`API_URL`, port 8001 by default).
+- Each page must pass the axe audit in `cypress/e2e/accessibility.cy.js`, AAA contrast included.

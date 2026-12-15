@@ -1,31 +1,124 @@
-@import "./base.css";
+/* Only the weights used by the mock-ups are loaded. */
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/libre-baskerville/latin-400.css";
+
 @import "tailwindcss";
-@plugin "daisyui";
 
-:root {
-  font-family: Arial, sans-serif;
-  color: #173b25;
+/* A single light theme: the brand has no dark mode. */
+@plugin "daisyui" {
+  themes: false;
 }
 
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  background-color: #e6e0cf;
+@plugin "daisyui/theme" {
+  name: "edena";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f5f5f5;
+  --color-base-200: #e6e0cf;
+  --color-base-300: #d6cfba;
+  --color-base-content: #0f0f0f;
+  --color-primary: #27eaab;
+  --color-primary-content: #0f0f0f;
+  --color-secondary: #1a3a1f;
+  --color-secondary-content: #f5f5f5;
+  --color-accent: #1a3a1f;
+  --color-accent-content: #f5f5f5;
+  --color-neutral: #1a3a1f;
+  --color-neutral-content: #f5f5f5;
+  --color-success: #1a3a1f;
+  --color-success-content: #f5f5f5;
+  --color-error: #8f1111;
+  --color-error-content: #f5f5f5;
+  --radius-box: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-selector: 0.5rem;
 }
 
-/* Grand conteneur : header, footer, grandes sections */
-.conteneur-site {
-  width: 100%;
-  max-width: 1530px;
-  margin-left: auto;
-  margin-right: auto;
+/* Design tokens from the Figma style tile. */
+@theme {
+  --color-forest: #1a3a1f;
+  --color-moss: #2f4d33;
+  --color-mint: #27eaab;
+  --color-sand: #e6e0cf;
+  --color-cream: #f5f5f5;
+  --color-ink: #0f0f0f;
+  --color-danger: #8f1111;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Libre Baskerville", ui-serif, Georgia, serif;
 }
 
-/* Contenu intérieur plus étroit */
-.conteneur-contenu {
-  width: 100%;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
+/* Rules stay inside layers: unlayered CSS would override every Tailwind utility. */
+@layer base {
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Main call to action: 50px high, as defined in the style tile. */
+  .btn-brand {
+    display: inline-flex;
+    min-height: 50px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-mint);
+    padding-inline: 1.5rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    transition: filter 0.15s;
+  }
+
+  .btn-brand:hover {
+    filter: brightness(0.95);
+  }
+
+  .btn-brand:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-base-300);
+    color: #4b4b4b;
+  }
+
+  .field {
+    height: 50px;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-forest);
+    background-color: #ffffff;
+    padding-inline: 0.75rem;
+  }
+
+  .field::placeholder {
+    color: #545454;
+    opacity: 1;
+  }
 }

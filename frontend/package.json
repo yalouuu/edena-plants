@@ -18,7 +18,9 @@
     "test:e2e:ci": "npm run build && start-server-and-test preview http://localhost:5173 cypress:ci"
   },
   "dependencies": {
-    "lucide-vue-next": "^1.0.0",
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@lucide/vue": "^1.92.0",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
   },
@@ -26,6 +28,7 @@
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-vue": "^6.0.8",
+    "axe-core": "^4.14.1",
     "cypress": "^16.2.0",
     "daisyui": "^5.7.46",
     "eslint": "^10.10.0",
