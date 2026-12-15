@@ -56,6 +56,7 @@ final class RegistrationTest extends ApiTestCase
         yield 'email already used' => [['email' => AppFixtures::CUSTOMER_EMAIL], 'email'];
         yield 'email already used, other case' => [['email' => 'JULIEN@edena.test'], 'email'];
         yield 'missing first name' => [['firstName' => ''], 'firstName'];
+        yield 'last name made of spaces' => [['lastName' => '   '], 'lastName'];
     }
 
     /** @param array<string, string> $change */

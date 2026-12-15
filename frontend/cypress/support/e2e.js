@@ -70,4 +70,6 @@ Cypress.Commands.add("stubAccount", () => {
   cy.intercept("GET", "/api/me/addresses", { fixture: "addresses.json" }).as("addresses");
   cy.intercept("GET", "/api/me/orders?*", { fixture: "orders.json" }).as("orders");
   cy.intercept("GET", "/api/me/orders/EP-*", { fixture: "order.json" }).as("order");
+  cy.intercept("GET", "/api/me/conversations?*", { fixture: "conversations.json" });
+  cy.intercept("GET", /\/api\/me\/conversations\/\d+$/, { fixture: "conversation.json" });
 });

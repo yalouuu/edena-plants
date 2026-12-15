@@ -7,9 +7,10 @@ namespace App\Doctrine;
 use ApiPlatform\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Extension\QueryItemExtensionInterface;
 use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
-use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Operation;
+use App\Api\BackOffice;
 use App\Entity\Address;
+use App\Entity\Conversation;
 use App\Entity\Order;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -22,7 +23,7 @@ use Symfony\Bundle\SecurityBundle\Security;
  */
 final readonly class OwnedByUserExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
-    private const array OWNED_RESOURCES = [Address::class, Order::class];
+    private const array OWNED_RESOURCES = [Address::class, Order::class, Conversation::class];
 
     public function __construct(private Security $security)
     {
@@ -40,8 +41,7 @@ final readonly class OwnedByUserExtension implements QueryCollectionExtensionInt
 
     private function restrict(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, ?Operation $operation): void
     {
-        $isBackOffice = $operation instanceof HttpOperation && str_starts_with((string) $operation->getUriTemplate(), '/admin/');
-        if ($isBackOffice || !in_array($resourceClass, self::OWNED_RESOURCES, true)) {
+        if (BackOffice::contains($operation) || !in_array($resourceClass, self::OWNED_RESOURCES, true)) {
             return;
         }
 

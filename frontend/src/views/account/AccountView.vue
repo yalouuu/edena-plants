@@ -2,17 +2,22 @@
 /**
  * Customer account: menu on the left, current section on the right.
  */
-import { RouterLink, RouterView, useRouter } from "vue-router";
+import { RouterLink, RouterView, useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
 
 const auth = useAuthStore();
+const route = useRoute();
 const router = useRouter();
 
 const sections = [
-  { name: "account-orders", label: "Mes commandes" },
+  { name: "account-orders", label: "Mes commandes", detail: "account-order" },
+  { name: "account-conversations", label: "Mes messages", detail: "account-conversation" },
   { name: "account-profile", label: "Mes informations" },
   { name: "account-addresses", label: "Mes adresses" },
 ];
+
+/** A section stays highlighted on its detail page. */
+const isActive = ({ name, detail }) => [name, detail].includes(route.name);
 
 async function logout() {
   await auth.logout();
@@ -30,7 +35,8 @@ async function logout() {
             <RouterLink
               :to="{ name: section.name }"
               class="block rounded-lg px-4 py-3 text-forest hover:bg-mint/20"
-              active-class="bg-mint/30 font-semibold"
+              :class="{ 'bg-mint/30 font-semibold': isActive(section) }"
+              :aria-current="isActive(section) ? 'page' : undefined"
             >
               {{ section.label }}
             </RouterLink>

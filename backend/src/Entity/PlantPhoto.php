@@ -30,10 +30,10 @@ class PlantPhoto
         #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
         private Plant $plant,
         #[ORM\Column(length: 255)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         private string $path,
         #[ORM\Column(length: 150)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 150)]
         private string $altText,
         #[ORM\Column(type: Types::SMALLINT)]

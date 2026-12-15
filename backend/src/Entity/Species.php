@@ -30,7 +30,7 @@ class Species
 
     public function __construct(
         #[ORM\Column(length: 50, unique: true)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 50)]
         private string $name,
     ) {

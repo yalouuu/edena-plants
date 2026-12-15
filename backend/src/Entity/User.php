@@ -100,16 +100,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /** @param non-empty-string $email */
     public function __construct(
         #[ORM\Column(length: 180, unique: true)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Email]
         #[Assert\Length(max: 180)]
         private string $email,
         #[ORM\Column(length: 50)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 50)]
         private string $firstName,
         #[ORM\Column(length: 50)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 50)]
         private string $lastName,
         #[ORM\ManyToOne]

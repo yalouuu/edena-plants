@@ -13,12 +13,12 @@ use App\Entity\OrderStatus;
 use App\Entity\Plant;
 use App\Entity\User;
 use App\Service\ShippingCalculator;
+use App\Service\SubmissionLimiter;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
-use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
@@ -36,6 +36,7 @@ final readonly class PlaceOrderProcessor implements ProcessorInterface
         private EntityManagerInterface $entityManager,
         private CurrentUser $currentUser,
         private ShippingCalculator $shippingCalculator,
+        private SubmissionLimiter $submissionLimiter,
         #[Target('order_placement.limiter')]
         private RateLimiterFactoryInterface $orderLimiter,
     ) {
@@ -45,9 +46,7 @@ final readonly class PlaceOrderProcessor implements ProcessorInterface
     {
         $user = $this->currentUser->get();
         // Without online payment, a script could otherwise book the whole stock.
-        if (!$this->orderLimiter->create((string) $user->getId())->consume()->isAccepted()) {
-            throw new TooManyRequestsHttpException(message: 'Trop de commandes en peu de temps. Réessayez plus tard.');
-        }
+        $this->submissionLimiter->check($this->orderLimiter, (string) $user->getId());
 
         $address = $this->entityManager->getRepository(Address::class)->findOneBy(['id' => $data->addressId, 'user' => $user])
             ?? throw new UnprocessableEntityHttpException('Cette adresse de livraison n’existe pas.');

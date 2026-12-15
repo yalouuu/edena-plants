@@ -10,10 +10,9 @@ use ApiPlatform\Validator\ValidatorInterface;
 use App\Dto\RegistrationInput;
 use App\Entity\Role;
 use App\Entity\User;
+use App\Service\SubmissionLimiter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Target;
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
@@ -28,7 +27,7 @@ final readonly class RegistrationProcessor implements ProcessorInterface
         private EntityManagerInterface $entityManager,
         private UserPasswordHasherInterface $passwordHasher,
         private ValidatorInterface $validator,
-        private RequestStack $requestStack,
+        private SubmissionLimiter $submissionLimiter,
         #[Target('registration.limiter')]
         private RateLimiterFactoryInterface $registrationLimiter,
     ) {
@@ -36,10 +35,7 @@ final readonly class RegistrationProcessor implements ProcessorInterface
 
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): User
     {
-        $clientIp = $this->requestStack->getCurrentRequest()?->getClientIp() ?? 'unknown';
-        if (!$this->registrationLimiter->create($clientIp)->consume()->isAccepted()) {
-            throw new TooManyRequestsHttpException(message: 'Trop de tentatives. Réessayez plus tard.');
-        }
+        $this->submissionLimiter->check($this->registrationLimiter);
 
         $role = $this->entityManager->getRepository(Role::class)->findOneBy(['code' => Role::CUSTOMER])
             ?? throw new \LogicException('The customer role is missing: run the migrations.');

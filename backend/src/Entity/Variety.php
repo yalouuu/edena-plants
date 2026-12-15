@@ -31,7 +31,7 @@ class Variety
 
     public function __construct(
         #[ORM\Column(length: 80, unique: true)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 80)]
         private string $name,
         #[ORM\ManyToOne]
@@ -39,7 +39,7 @@ class Variety
         #[Assert\NotNull]
         private Species $species,
         #[ORM\Column(type: Types::TEXT)]
-        #[Assert\NotBlank]
+        #[Assert\NotBlank(normalizer: 'trim')]
         #[Assert\Length(max: 5000)]
         private string $description,
     ) {
