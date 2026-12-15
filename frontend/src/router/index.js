@@ -53,13 +53,32 @@ const routes = [
     meta: { title: "Connexion" },
   },
   {
+    path: "/commande",
+    name: "checkout",
+    component: () => import("@/views/CheckoutView.vue"),
+    meta: { title: "Commande", requiresAuth: true },
+  },
+  {
     path: "/compte",
     name: "account",
     component: () => import("@/views/account/AccountView.vue"),
     // Child routes inherit this rule.
     meta: { title: "Mon compte", requiresAuth: true },
-    redirect: { name: "account-profile" },
+    redirect: { name: "account-orders" },
     children: [
+      {
+        path: "commandes",
+        name: "account-orders",
+        component: () => import("@/views/account/OrdersView.vue"),
+        meta: { title: "Mes commandes" },
+      },
+      {
+        path: "commandes/:reference",
+        name: "account-order",
+        component: () => import("@/views/account/OrderView.vue"),
+        props: true,
+        meta: { title: "Ma commande" },
+      },
       {
         path: "informations",
         name: "account-profile",

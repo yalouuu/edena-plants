@@ -51,7 +51,7 @@ class Variety
         return $this->id;
     }
 
-    #[Groups(['variety:read', 'plant:read'])]
+    #[Groups(['variety:read', 'plant:read', 'order:read'])]
     public function getName(): string
     {
         return $this->name;

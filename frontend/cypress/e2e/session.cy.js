@@ -12,6 +12,8 @@ function logIn() {
 }
 
 describe("Session", () => {
+  beforeEach(() => cy.stubAccount());
+
   describe("Logging in", () => {
     beforeEach(() => {
       cy.intercept("POST", "/api/login", { statusCode: 204 }).as("login");

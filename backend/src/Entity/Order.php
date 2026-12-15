@@ -4,10 +4,18 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiProperty;
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use App\Dto\OrderInput;
+use App\State\PlaceOrderProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 /**
  * Customer order.
@@ -15,6 +23,16 @@ use Doctrine\ORM\Mapping as ORM;
  * The delivery address and the amounts are copied when the order is placed: editing an address
  * or a price later must never change a past order.
  */
+#[ApiResource(
+    operations: [
+        new GetCollection(uriTemplate: '/me/orders'),
+        new Post(uriTemplate: '/me/orders', input: OrderInput::class, processor: PlaceOrderProcessor::class),
+        new Get(uriTemplate: '/me/orders/{reference}'),
+    ],
+    normalizationContext: ['groups' => ['order:read']],
+    order: ['createdAt' => 'DESC', 'id' => 'DESC'],
+    security: "is_granted('ROLE_CUSTOMER')",
+)]
 #[ORM\Entity]
 #[ORM\Table(name: 'customer_order')]
 #[ORM\Index(name: 'idx_order_created_at', columns: ['created_at'])]
@@ -23,10 +41,12 @@ class Order
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[ApiProperty(identifier: false)]
     private ?int $id = null;
 
     /** Public number given to the customer. It does not reveal how many orders exist. */
     #[ORM\Column(length: 20, unique: true)]
+    #[ApiProperty(identifier: true)]
     private string $reference;
 
     #[ORM\Column]
@@ -99,11 +119,13 @@ class Order
         return $this->id;
     }
 
+    #[Groups(['order:read'])]
     public function getReference(): string
     {
         return $this->reference;
     }
 
+    #[Groups(['order:read'])]
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
@@ -114,6 +136,7 @@ class Order
         return $this->user;
     }
 
+    #[Groups(['order:read'])]
     public function getStatus(): OrderStatus
     {
         return $this->status;
@@ -138,12 +161,14 @@ class Order
     }
 
     /** @return numeric-string */
+    #[Groups(['order:read'])]
     public function getShippingCost(): string
     {
         return $this->shippingCost;
     }
 
     /** @return numeric-string */
+    #[Groups(['order:read'])]
     public function getTotal(): string
     {
         return $this->total;
@@ -159,32 +184,38 @@ class Order
         $this->paymentId = $paymentId;
     }
 
+    #[Groups(['order:read'])]
     public function getShippingName(): string
     {
         return $this->shippingName;
     }
 
+    #[Groups(['order:read'])]
     public function getShippingStreet(): string
     {
         return $this->shippingStreet;
     }
 
+    #[Groups(['order:read'])]
     public function getShippingPostalCode(): string
     {
         return $this->shippingPostalCode;
     }
 
+    #[Groups(['order:read'])]
     public function getShippingCity(): string
     {
         return $this->shippingCity;
     }
 
+    #[Groups(['order:read'])]
     public function getShippingCountry(): string
     {
         return $this->shippingCountry;
     }
 
     /** @return Collection<int, OrderItem> */
+    #[Groups(['order:read'])]
     public function getItems(): Collection
     {
         return $this->items;

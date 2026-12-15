@@ -9,6 +9,7 @@ const auth = useAuthStore();
 const router = useRouter();
 
 const sections = [
+  { name: "account-orders", label: "Mes commandes" },
   { name: "account-profile", label: "Mes informations" },
   { name: "account-addresses", label: "Mes adresses" },
 ];

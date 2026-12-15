@@ -87,13 +87,13 @@ class Plant
         $this->photos = new ArrayCollection();
     }
 
-    #[Groups(['plant:read'])]
+    #[Groups(['plant:read', 'order:read'])]
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    #[Groups(['plant:read'])]
+    #[Groups(['plant:read', 'order:read'])]
     public function getVariety(): Variety
     {
         return $this->variety;
@@ -128,7 +128,7 @@ class Plant
         $this->price = $price;
     }
 
-    #[Groups(['plant:read'])]
+    #[Groups(['plant:read', 'order:read'])]
     public function getSizeCm(): int
     {
         return $this->sizeCm;
@@ -167,7 +167,7 @@ class Plant
     }
 
     /** @return Collection<int, PlantPhoto> */
-    #[Groups(['plant:read'])]
+    #[Groups(['plant:read', 'order:read'])]
     public function getPhotos(): Collection
     {
         return $this->photos;

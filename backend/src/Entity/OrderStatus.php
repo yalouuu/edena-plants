@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 /**
  * Progress of a customer order.
@@ -44,11 +45,13 @@ class OrderStatus
         return $this->id;
     }
 
+    #[Groups(['order:read'])]
     public function getCode(): string
     {
         return $this->code;
     }
 
+    #[Groups(['order:read'])]
     public function getLabel(): string
     {
         return $this->label;

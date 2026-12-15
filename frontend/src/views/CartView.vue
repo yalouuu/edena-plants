@@ -82,7 +82,9 @@ const advantages = [
         </ul>
 
         <div class="flex flex-col gap-6">
-          <CartSummary :products-total="productsTotal" :shipping="shipping" :total="total" />
+          <CartSummary :products-total="productsTotal" :shipping="shipping" :total="total">
+            <RouterLink :to="{ name: 'checkout' }" class="btn-brand">Valider ma commande</RouterLink>
+          </CartSummary>
           <ul class="flex flex-col gap-4 rounded-lg bg-cream p-6 shadow-sm">
             <li v-for="{ icon, text } in advantages" :key="text" class="flex items-center gap-4">
               <component :is="icon" class="size-6 shrink-0 text-forest" aria-hidden="true" />

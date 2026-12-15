@@ -68,4 +68,6 @@ Cypress.Commands.add("stubCatalogue", () => {
 /** Simulates the personal data of a customer. */
 Cypress.Commands.add("stubAccount", () => {
   cy.intercept("GET", "/api/me/addresses", { fixture: "addresses.json" }).as("addresses");
+  cy.intercept("GET", "/api/me/orders?*", { fixture: "orders.json" }).as("orders");
+  cy.intercept("GET", "/api/me/orders/EP-*", { fixture: "order.json" }).as("order");
 });

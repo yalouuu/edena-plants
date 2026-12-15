@@ -5,6 +5,10 @@ framework:
             policy: sliding_window
             limit: 10
             interval: '1 hour'
+        order_placement:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
 
 when@test:
     framework:
