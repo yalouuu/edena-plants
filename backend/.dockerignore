@@ -1,0 +1,17 @@
+# Nothing personal or local enters the image: secrets come from the environment.
+.env.local
+.env.*.local
+.env.local.php
+.env.test
+config/jwt/*.pem
+public/uploads
+var
+vendor
+tests
+fixtures
+phpunit.dist.xml
+phpstan.dist.neon
+.php-cs-fixer.*
+.phpunit.cache
+Dockerfile
+.dockerignore

@@ -1,0 +1,78 @@
+# Production: docker compose -f compose.prod.yaml --env-file .env.prod up -d --build
+# See docs/deployment/README.md.
+name: edena-plants-production
+
+x-service: &service
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  # Old logs are deleted, otherwise they fill the disk.
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "5" }
+
+services:
+  web:
+    <<: *service
+    build: frontend
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Set the domain name in .env.prod}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - uploads:/srv/uploads:ro
+      - caddy_data:/data
+    networks: [public, api]
+    depends_on:
+      api: { condition: service_healthy }
+
+  api:
+    <<: *service
+    build: backend
+    environment:
+      APP_SECRET: ${APP_SECRET:?Set it in .env.prod}
+      JWT_PASSPHRASE: ${JWT_PASSPHRASE:?Set it in .env.prod}
+      DATABASE_URL: mysql://edena:${MYSQL_PASSWORD:?Set it in .env.prod}@database:3306/edena_plants?serverVersion=8.4.0&charset=utf8mb4
+      COOKIE_SECURE: 1
+    volumes:
+      - uploads:/app/public/uploads
+      - jwt_keys:/app/config/jwt
+    networks: [api, database]
+    depends_on:
+      database: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  # No published port: only the API can reach the database.
+  database:
+    <<: *service
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: edena_plants
+      MYSQL_USER: edena
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set it in .env.prod}
+    volumes:
+      - database:/var/lib/mysql
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -uedena -e 'SELECT 1' edena_plants"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+networks:
+  public:
+  api:
+    internal: true
+  database:
+    internal: true
+
+volumes:
+  database:
+  uploads:
+  jwt_keys:
+  caddy_data:

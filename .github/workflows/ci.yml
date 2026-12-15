@@ -97,3 +97,27 @@ jobs:
         run: composer db:test
       - name: Run the tests
         run: composer test
+
+  production:
+    name: Production images
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Create throwaway secrets
+        run: |
+          {
+            echo "SITE_ADDRESS=http://localhost"
+            for name in APP_SECRET JWT_PASSPHRASE MYSQL_PASSWORD; do
+              echo "$name=$(openssl rand -hex 32)"
+            done
+          } > .env.prod
+      - name: Build and start the production version
+        run: docker compose -f compose.prod.yaml --env-file .env.prod up -d --build --wait
+      - name: Check the website
+        run: scripts/smoke-test.sh http://localhost
+      - name: Show the logs
+        if: failure()
+        run: docker compose -f compose.prod.yaml --env-file .env.prod logs

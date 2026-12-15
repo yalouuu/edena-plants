@@ -1,0 +1,54 @@
+# Only public entry of the production server: website, uploaded photos and API share one address.
+# With a domain name, Caddy obtains and renews the HTTPS certificate by itself.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		# Scripts, styles and pictures only come from this website.
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), geolocation=(), microphone=()"
+		-Server
+	}
+	@https protocol https
+	header @https Strict-Transport-Security "max-age=31536000"
+
+	@api path /api /api/*
+	handle @api {
+		# A little more than the largest accepted photo (see backend/php.ini).
+		request_body {
+			max_size 10MB
+		}
+		# Every request goes to index.php: no other PHP file can be executed.
+		rewrite * /index.php
+		reverse_proxy api:9000 {
+			transport fastcgi {
+				root /app/public
+				split .php
+			}
+		}
+	}
+
+	handle /uploads/* {
+		# The file names are random and never reused.
+		header Cache-Control "public, max-age=31536000, immutable"
+		root * /srv
+		file_server
+	}
+
+	# The build gives a new name to each modified file.
+	handle /assets/* {
+		header Cache-Control "public, max-age=31536000, immutable"
+		root * /srv/site
+		file_server
+	}
+
+	# The other addresses are pages of the Vue application.
+	handle {
+		header Cache-Control no-cache
+		root * /srv/site
+		try_files {path} /index.html
+		file_server
+	}
+}

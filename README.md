@@ -39,6 +39,11 @@ The user interface is in French. Code, database and documentation are in English
    npm run dev
    ```
 
+## Production
+
+The whole application runs with one command on a server with Docker. The
+[deployment guide](docs/deployment/README.md) covers installation, updates, rollback and backups.
+
 ## Workflow
 
 - One GitHub issue and one branch per feature, merged through a pull request.

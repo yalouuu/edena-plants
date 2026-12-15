@@ -19,3 +19,9 @@ api_platform:
         pagination_maximum_items_per_page: 50
         cache_headers:
             vary: ['Content-Type', 'Authorization', 'Origin']
+
+when@prod:
+    # The documentation is for developers: it is served locally, not to the public.
+    api_platform:
+        enable_docs: false
+        enable_entrypoint: false
