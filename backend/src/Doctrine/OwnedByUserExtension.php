@@ -10,6 +10,7 @@ use ApiPlatform\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Metadata\Operation;
 use App\Entity\Address;
+use App\Entity\Order;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Bundle\SecurityBundle\Security;
 
@@ -21,7 +22,7 @@ use Symfony\Bundle\SecurityBundle\Security;
  */
 final readonly class OwnedByUserExtension implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
 {
-    private const array OWNED_RESOURCES = [Address::class];
+    private const array OWNED_RESOURCES = [Address::class, Order::class];
 
     public function __construct(private Security $security)
     {

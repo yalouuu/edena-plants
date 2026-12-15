@@ -1,0 +1,58 @@
+{
+  "reference": "EP-0000000001",
+  "createdAt": "2026-12-15T13:27:04+00:00",
+  "total": "139.97",
+  "shippingName": "Camille Durand",
+  "shippingStreet": "4 place du Marché",
+  "shippingPostalCode": "69002",
+  "shippingCity": "Lyon",
+  "shippingCountry": "FR",
+  "items": [
+    {
+      "unitPrice": "39.99",
+      "plant": {
+        "id": 71,
+        "photos": [
+          {
+            "id": 71,
+            "path": "/uploads/plants/monstera-starlight.webp",
+            "altText": "Monstera Starlight aux trois feuilles marbrées de crème, vue de dessus"
+          },
+          {
+            "id": 72,
+            "path": "/uploads/plants/monstera-starlight-large.webp",
+            "altText": "Monstera Starlight avec une feuille à moitié crème"
+          }
+        ],
+        "variety": {
+          "name": "Monstera Starlight"
+        },
+        "sizeCm": 15
+      },
+      "quantity": 2
+    },
+    {
+      "unitPrice": "59.99",
+      "plant": {
+        "id": 73,
+        "photos": [
+          {
+            "id": 74,
+            "path": "/uploads/plants/monstera-white-monster.webp",
+            "altText": "Monstera White Monster aux feuilles finement mouchetées de blanc"
+          }
+        ],
+        "variety": {
+          "name": "Monstera White Monster"
+        },
+        "sizeCm": 15
+      },
+      "quantity": 1
+    }
+  ],
+  "status": {
+    "code": "confirmed",
+    "label": "Validée"
+  },
+  "shippingCost": "0.00"
+}

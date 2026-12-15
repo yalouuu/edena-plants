@@ -1,0 +1,88 @@
+{
+  "@context": "/api/contexts/Order",
+  "@id": "/api/me/orders",
+  "@type": "Collection",
+  "totalItems": 1,
+  "member": [
+    {
+      "@id": "/api/me/orders/EP-0000000001",
+      "@type": "Order",
+      "reference": "EP-0000000001",
+      "createdAt": "2026-12-15T13:27:04+00:00",
+      "total": "139.97",
+      "shippingName": "Camille Durand",
+      "shippingStreet": "4 place du Marché",
+      "shippingPostalCode": "69002",
+      "shippingCity": "Lyon",
+      "shippingCountry": "FR",
+      "items": [
+        {
+          "@type": "OrderItem",
+          "@id": "/api/.well-known/genid/ea8a7e1efcc97067fa7b",
+          "unitPrice": "39.99",
+          "plant": {
+            "@type": "Plant",
+            "@id": "/api/plants/71",
+            "id": 71,
+            "photos": [
+              {
+                "@type": "PlantPhoto",
+                "@id": "/api/.well-known/genid/e43204a6cb9b8973bcd1",
+                "id": 71,
+                "path": "/uploads/plants/monstera-starlight.webp",
+                "altText": "Monstera Starlight aux trois feuilles marbrées de crème, vue de dessus"
+              },
+              {
+                "@type": "PlantPhoto",
+                "@id": "/api/.well-known/genid/2593338e5c4cdc335998",
+                "id": 72,
+                "path": "/uploads/plants/monstera-starlight-large.webp",
+                "altText": "Monstera Starlight avec une feuille à moitié crème"
+              }
+            ],
+            "variety": {
+              "@id": "/api/varieties/57",
+              "@type": "Variety",
+              "name": "Monstera Starlight"
+            },
+            "sizeCm": 15
+          },
+          "quantity": 2
+        },
+        {
+          "@type": "OrderItem",
+          "@id": "/api/.well-known/genid/a18be9a71c29f3f53846",
+          "unitPrice": "59.99",
+          "plant": {
+            "@type": "Plant",
+            "@id": "/api/plants/73",
+            "id": 73,
+            "photos": [
+              {
+                "@type": "PlantPhoto",
+                "@id": "/api/.well-known/genid/a31199201531e2e60ba0",
+                "id": 74,
+                "path": "/uploads/plants/monstera-white-monster.webp",
+                "altText": "Monstera White Monster aux feuilles finement mouchetées de blanc"
+              }
+            ],
+            "variety": {
+              "@id": "/api/varieties/58",
+              "@type": "Variety",
+              "name": "Monstera White Monster"
+            },
+            "sizeCm": 15
+          },
+          "quantity": 1
+        }
+      ],
+      "status": {
+        "@type": "OrderStatus",
+        "@id": "/api/.well-known/genid/44193906d96d63eaea32",
+        "code": "confirmed",
+        "label": "Validée"
+      },
+      "shippingCost": "0.00"
+    }
+  ]
+}

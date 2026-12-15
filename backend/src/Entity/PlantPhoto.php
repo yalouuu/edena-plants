@@ -43,7 +43,7 @@ class PlantPhoto
         $plant->getPhotos()->add($this);
     }
 
-    #[Groups(['plant:read'])]
+    #[Groups(['plant:read', 'order:read'])]
     public function getId(): ?int
     {
         return $this->id;
@@ -54,13 +54,13 @@ class PlantPhoto
         return $this->plant;
     }
 
-    #[Groups(['plant:read'])]
+    #[Groups(['plant:read', 'order:read'])]
     public function getPath(): string
     {
         return $this->path;
     }
 
-    #[Groups(['plant:read'])]
+    #[Groups(['plant:read', 'order:read'])]
     public function getAltText(): string
     {
         return $this->altText;

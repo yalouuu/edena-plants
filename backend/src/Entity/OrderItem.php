@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 /**
  * Order line: which plant, how many units, and the price paid for each of them.
@@ -42,17 +43,20 @@ class OrderItem
         return $this->order;
     }
 
+    #[Groups(['order:read'])]
     public function getPlant(): Plant
     {
         return $this->plant;
     }
 
+    #[Groups(['order:read'])]
     public function getQuantity(): int
     {
         return $this->quantity;
     }
 
     /** @return numeric-string */
+    #[Groups(['order:read'])]
     public function getUnitPrice(): string
     {
         return $this->unitPrice;
