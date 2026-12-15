@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -42,6 +43,7 @@ class PlantPhoto
         $plant->getPhotos()->add($this);
     }
 
+    #[Groups(['plant:read'])]
     public function getId(): ?int
     {
         return $this->id;
@@ -52,11 +54,13 @@ class PlantPhoto
         return $this->plant;
     }
 
+    #[Groups(['plant:read'])]
     public function getPath(): string
     {
         return $this->path;
     }
 
+    #[Groups(['plant:read'])]
     public function getAltText(): string
     {
         return $this->altText;

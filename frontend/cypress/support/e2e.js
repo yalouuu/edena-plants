@@ -54,3 +54,11 @@ Cypress.Commands.add("visitAs", (role, path) => {
     onBeforeLoad: (window) => window.localStorage.setItem("edena-session", "1"),
   });
 });
+
+/** Simulates the catalogue with answers recorded from the real API. */
+Cypress.Commands.add("stubCatalogue", () => {
+  cy.intercept("GET", "/api/plants?*", { fixture: "plants.json" }).as("plants");
+  cy.intercept("GET", "/api/plants/1", { fixture: "plant.json" });
+  cy.intercept("GET", "/api/species", { fixture: "species.json" });
+  cy.intercept("GET", "/api/varieties", { fixture: "varieties.json" });
+});

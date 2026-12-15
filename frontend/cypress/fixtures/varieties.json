@@ -1,0 +1,34 @@
+[
+  {
+    "id": 4,
+    "name": "Alocasia Black Velvet",
+    "species": {
+      "id": 2,
+      "name": "Alocasia"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Monstera Bulbasaur",
+    "species": {
+      "id": 1,
+      "name": "Monstera"
+    }
+  },
+  {
+    "id": 1,
+    "name": "Monstera Starlight",
+    "species": {
+      "id": 1,
+      "name": "Monstera"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Monstera White Monster",
+    "species": {
+      "id": 1,
+      "name": "Monstera"
+    }
+  }
+]

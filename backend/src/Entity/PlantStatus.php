@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 /**
  * Sales status of a plant.
@@ -42,11 +43,13 @@ class PlantStatus
         return $this->id;
     }
 
+    #[Groups(['plant:read'])]
     public function getCode(): string
     {
         return $this->code;
     }
 
+    #[Groups(['plant:read'])]
     public function getLabel(): string
     {
         return $this->label;
