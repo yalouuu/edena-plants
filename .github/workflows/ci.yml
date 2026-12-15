@@ -1,0 +1,99 @@
+# Checks every pull request, and main after each merge.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The workflow only reads the code: it never needs write access.
+permissions:
+  contents: read
+
+# A new push cancels the checks still running on the same branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Front end
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Install the Cypress binary
+        run: npx cypress install
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+      - name: Lint
+        run: npm run lint
+      - name: Build and run the end-to-end tests
+        run: npm run test:e2e:ci
+      - name: Keep the screenshots of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress-screenshots
+          path: frontend/cypress/screenshots
+          if-no-files-found: ignore
+
+  backend:
+    name: API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          # Throwaway credentials: this database only lives during the job.
+          MYSQL_ROOT_PASSWORD: ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: test
+      DATABASE_URL: mysql://root:ci@127.0.0.1:3306/edena_plants?serverVersion=8.4.0&charset=utf8mb4
+      JWT_PASSPHRASE: ci-only-passphrase
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: intl, pdo_mysql, sodium, gd
+          coverage: none
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Audit dependencies
+        run: composer audit
+      - name: Check the coding standard
+        run: composer lint
+      - name: Generate the JWT keys
+        run: php bin/console lexik:jwt:generate-keypair --skip-if-exists
+      - name: Run the static analysis
+        run: composer stan
+      - name: Create the test database
+        run: composer db:test
+      - name: Run the tests
+        run: composer test
