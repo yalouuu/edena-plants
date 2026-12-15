@@ -101,6 +101,20 @@ describe("Session", () => {
     cy.location("pathname").should("eq", "/connexion");
   });
 
+  it("keeps the session when the check is interrupted", () => {
+    // For example a page closed or reloaded too early, or a phone that loses its network.
+    cy.intercept("GET", "/api/me", { forceNetworkError: true });
+    cy.visit("/compte", {
+      onBeforeLoad: (window) => window.localStorage.setItem("edena-session", "1"),
+    });
+    cy.location("pathname").should("eq", "/connexion");
+
+    cy.intercept("GET", "/api/me", CUSTOMER);
+    cy.visit("/compte");
+
+    cy.get("main").should("contain.text", "Bonjour Julien");
+  });
+
   it("explains that the server cannot be reached", () => {
     cy.intercept("POST", "/api/login", { forceNetworkError: true });
     cy.visit("/connexion");

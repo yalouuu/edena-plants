@@ -17,10 +17,17 @@ export const useAuthStore = defineStore("auth", () => {
   const isAuthenticated = computed(() => user.value !== null);
   const isAdmin = computed(() => user.value?.roles.includes("ROLE_ADMIN") ?? false);
 
-  /** Loads the account once per visit. Concurrent calls share the same request. */
+  /**
+   * Loads the account once per visit. Concurrent calls share the same request.
+   *
+   * A refusal of the API (401) closes the session in main.js. Any other failure, such as a lost
+   * network, proves nothing about the session: it is checked again at the next navigation.
+   */
   function restore() {
     restoration ??= localStorage.getItem(SESSION_HINT)
-      ? loadUser().catch(clear)
+      ? loadUser().catch(() => {
+          restoration = undefined;
+        })
       : Promise.resolve();
     return restoration;
   }
