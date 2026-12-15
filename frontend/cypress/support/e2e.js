@@ -61,5 +61,6 @@ Cypress.Commands.add("stubCatalogue", () => {
   cy.intercept("GET", "/api/plants?*", { fixture: "plants.json" }).as("plants");
   cy.intercept("GET", "/api/plants/1", { fixture: "plant.json" });
   cy.intercept("GET", "/api/species", { fixture: "species.json" });
+  cy.intercept("GET", "/api/care_tips", { fixture: "care-tips.json" });
   cy.intercept("GET", "/api/varieties", { fixture: "varieties.json" });
 });

@@ -60,4 +60,20 @@ describe("Layout and navigation", () => {
       });
     });
   });
+
+  it("applies colours at once for visitors who reduce animations", () => {
+    const emulate = (features) =>
+      Cypress.automation("remote:debugger:protocol", {
+        command: "Emulation.setEmulatedMedia",
+        params: { features },
+      });
+
+    cy.then(() => emulate([{ name: "prefers-reduced-motion", value: "reduce" }]));
+    cy.visit("/connexion");
+    cy.get("main h1").then(([title]) => {
+      title.style.color = "rgb(1, 2, 3)";
+      expect(title.ownerDocument.defaultView.getComputedStyle(title).color).to.equal("rgb(1, 2, 3)");
+    });
+    cy.then(() => emulate([]));
+  });
 });

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\GetCollection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -11,6 +13,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  * Advice given to customers when they receive a plant.
  */
+#[ApiResource(
+    operations: [new GetCollection()],
+    order: ['position' => 'ASC'],
+    paginationEnabled: false,
+)]
 #[ORM\Entity]
 #[ORM\Table(name: 'care_tip')]
 class CareTip

@@ -41,6 +41,7 @@
   --color-forest: #1a3a1f;
   --color-moss: #2f4d33;
   --color-mint: #27eaab;
+  --color-sage: #dfe6d5;
   --color-sand: #e6e0cf;
   --color-cream: #f5f5f5;
   --color-ink: #0f0f0f;
@@ -71,12 +72,16 @@
     outline-offset: 3px;
   }
 
+  /*
+   * "none" and not a very short duration: a duration would give a transition to every element,
+   * and a text would keep its old colour for a moment after each change.
+   */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
     }
   }
 }
