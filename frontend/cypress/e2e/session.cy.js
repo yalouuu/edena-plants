@@ -22,8 +22,8 @@ describe("Session", () => {
       cy.visit("/connexion");
       logIn();
 
-      cy.location("pathname").should("eq", "/compte");
-      cy.get("main h1").should("have.text", "Bonjour Julien");
+      cy.location("pathname").should("include", "/compte");
+      cy.get("main").should("contain.text", "Bonjour Julien");
       cy.get('header [aria-label="Mon compte"]').should("have.attr", "href", "/compte");
     });
 
@@ -39,7 +39,7 @@ describe("Session", () => {
         cy.visit(`/connexion?redirect=${encodeURIComponent(target)}`);
         logIn();
 
-        cy.location("pathname").should("eq", "/compte");
+        cy.location("pathname").should("include", "/compte");
         cy.location("hostname").should("eq", "localhost");
       });
     });
@@ -47,7 +47,7 @@ describe("Session", () => {
     it("stores no token where JavaScript can read it", () => {
       cy.visit("/connexion");
       logIn();
-      cy.location("pathname").should("eq", "/compte");
+      cy.location("pathname").should("include", "/compte");
 
       cy.window().then(({ localStorage, sessionStorage }) => {
         expect({ ...localStorage }).to.deep.equal({ "edena-session": "1" });
@@ -66,7 +66,7 @@ describe("Session", () => {
   it("keeps customers out of the back office", () => {
     cy.visitAs("customer", "/admin");
 
-    cy.location("pathname").should("eq", "/compte");
+    cy.location("pathname").should("include", "/compte");
     cy.get("header").should("not.contain.text", "Admin");
   });
 

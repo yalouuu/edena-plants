@@ -113,6 +113,39 @@
     color: #4b4b4b;
   }
 
+  /* Secondary and destructive actions, same size as the main button. */
+  .btn-plain,
+  .btn-danger {
+    min-height: 50px;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-forest);
+    padding-inline: 1.5rem;
+    font-weight: 500;
+    color: var(--color-forest);
+  }
+
+  .btn-plain:hover {
+    background-color: rgb(39 234 171 / 0.2);
+  }
+
+  .btn-danger {
+    border-color: var(--color-danger);
+    background-color: var(--color-danger);
+    color: #ffffff;
+  }
+
+  .btn-danger:hover {
+    filter: brightness(0.85);
+  }
+
+  .btn-danger:disabled {
+    cursor: not-allowed;
+    border-color: var(--color-base-300);
+    background-color: var(--color-base-300);
+    color: #4b4b4b;
+  }
+
   .field {
     height: 50px;
     width: 100%;

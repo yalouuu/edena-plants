@@ -6,6 +6,8 @@ import { ref } from "vue";
 
 defineProps({
   id: { type: String, required: true },
+  label: { type: String, default: "Mot de passe" },
+  error: { type: String, default: "" },
   placeholder: { type: String, default: "" },
   // "current-password" or "new-password": helps password managers.
   autocomplete: { type: String, required: true },
@@ -18,7 +20,7 @@ const isVisible = ref(false);
 
 <template>
   <div class="flex flex-col gap-2">
-    <label :for="id" class="text-sm text-forest">Mot de passe</label>
+    <label :for="id" class="text-sm text-forest">{{ label }}</label>
     <div class="relative">
       <input
         :id="id"
@@ -26,7 +28,8 @@ const isVisible = ref(false);
         :type="isVisible ? 'text' : 'password'"
         :placeholder="placeholder"
         :autocomplete="autocomplete"
-        :aria-describedby="describedBy"
+        :aria-invalid="error !== ''"
+        :aria-describedby="[describedBy, error && `${id}-error`].filter(Boolean).join(' ') || undefined"
         required
         class="field pr-28"
       />
@@ -39,5 +42,6 @@ const isVisible = ref(false);
         <span class="sr-only">le mot de passe</span>
       </button>
     </div>
+    <p v-if="error" :id="`${id}-error`" class="text-sm font-medium text-danger">{{ error }}</p>
   </div>
 </template>

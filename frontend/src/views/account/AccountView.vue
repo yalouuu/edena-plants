@@ -1,12 +1,17 @@
 <script setup>
 /**
- * Customer account home.
+ * Customer account: menu on the left, current section on the right.
  */
-import { useRouter } from "vue-router";
+import { RouterLink, RouterView, useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
 
 const auth = useAuthStore();
 const router = useRouter();
+
+const sections = [
+  { name: "account-profile", label: "Mes informations" },
+  { name: "account-addresses", label: "Mes adresses" },
+];
 
 async function logout() {
   await auth.logout();
@@ -15,10 +20,27 @@ async function logout() {
 </script>
 
 <template>
-  <section class="mx-auto max-w-5xl px-5 py-16">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-      <h1 class="text-2xl">Bonjour {{ auth.user?.firstName }}</h1>
-      <button type="button" class="btn-brand" @click="logout">Se déconnecter</button>
-    </div>
-  </section>
+  <div class="mx-auto grid max-w-6xl items-start gap-8 px-5 py-10 lg:grid-cols-[16rem_1fr]">
+    <aside class="flex flex-col gap-5 rounded-lg bg-cream p-5 shadow-sm">
+      <p class="font-display text-lg text-forest">Bonjour {{ auth.user?.firstName }}</p>
+      <nav aria-label="Mon compte">
+        <ul class="flex flex-col gap-1">
+          <li v-for="section in sections" :key="section.name">
+            <RouterLink
+              :to="{ name: section.name }"
+              class="block rounded-lg px-4 py-3 text-forest hover:bg-mint/20"
+              active-class="bg-mint/30 font-semibold"
+            >
+              {{ section.label }}
+            </RouterLink>
+          </li>
+        </ul>
+      </nav>
+      <button type="button" class="btn-plain" @click="logout">Se déconnecter</button>
+    </aside>
+
+    <section class="min-w-0">
+      <RouterView />
+    </section>
+  </div>
 </template>

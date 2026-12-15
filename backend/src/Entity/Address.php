@@ -4,16 +4,40 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Put;
+use App\Dto\AddressInput;
+use App\State\AddressProcessor;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * Delivery address saved by a customer.
  */
+#[ApiResource(
+    operations: [
+        new GetCollection(uriTemplate: '/me/addresses', paginationEnabled: false),
+        new Post(uriTemplate: '/me/addresses', input: AddressInput::class, processor: AddressProcessor::class),
+        new Get(uriTemplate: '/me/addresses/{id}'),
+        new Put(uriTemplate: '/me/addresses/{id}', input: AddressInput::class, processor: AddressProcessor::class),
+        new Delete(uriTemplate: '/me/addresses/{id}'),
+    ],
+    normalizationContext: ['groups' => ['address:read']],
+    order: ['id' => 'ASC'],
+    security: "is_granted('ROLE_CUSTOMER')",
+)]
 #[ORM\Entity]
 #[ORM\Table(name: 'address')]
 class Address
 {
+    /** Countries the shop delivers to (ISO 3166-1 alpha-2). */
+    public const array DELIVERY_COUNTRIES = ['FR', 'BE', 'LU'];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -43,6 +67,7 @@ class Address
     ) {
     }
 
+    #[Groups(['address:read'])]
     public function getId(): ?int
     {
         return $this->id;
@@ -53,6 +78,7 @@ class Address
         return $this->user;
     }
 
+    #[Groups(['address:read'])]
     public function getStreet(): string
     {
         return $this->street;
@@ -63,6 +89,7 @@ class Address
         $this->street = $street;
     }
 
+    #[Groups(['address:read'])]
     public function getPostalCode(): string
     {
         return $this->postalCode;
@@ -73,6 +100,7 @@ class Address
         $this->postalCode = $postalCode;
     }
 
+    #[Groups(['address:read'])]
     public function getCity(): string
     {
         return $this->city;
@@ -83,6 +111,7 @@ class Address
         $this->city = $city;
     }
 
+    #[Groups(['address:read'])]
     public function getCountry(): string
     {
         return $this->country;
