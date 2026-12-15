@@ -44,10 +44,12 @@ The user interface is in French. Code, database and documentation are in English
 The whole application runs with one command on a server with Docker. The
 [deployment guide](docs/deployment/README.md) covers installation, updates, rollback and backups.
 
-## Quality
+## Documentation
 
 | Document | Content |
 | --- | --- |
+| [Diagrams](docs/diagrams/README.md) | Use cases, site map, sequence, activity, classes, data models |
+| [Database](docs/database/README.md) | Tables, design choices and SQL examples |
 | [Test plan](docs/tests/README.md) | Strategy, scenarios and commands |
 | [Front end audit](docs/audits/frontend.md) | Lighthouse and accessibility results |
 | [Back end audit](docs/audits/backend.md) | OWASP API Security Top 10, performance and known limits |

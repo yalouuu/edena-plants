@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 900" font-family="Poppins, Arial, sans-serif" role="img" aria-label="Arborescence du site">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A3A1F"/></marker>
+    <marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1A3A1F" stroke-width="1.4"/></marker>
+    <marker id="triangle" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#FFFFFF" stroke="#1A3A1F"/></marker>
+    <marker id="diamond" viewBox="0 0 20 12" refX="20" refY="6" markerWidth="15" markerHeight="10" orient="auto-start-reverse"><path d="M0,6 L10,0 L20,6 L10,12 z" fill="#1A3A1F"/></marker>
+  </defs>
+  <rect width="1800" height="900" fill="#FFFFFF"/>
+  <rect x="660" y="22" width="26" height="18" rx="5" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="696" y="31.0" font-size="13" text-anchor="start" font-weight="400" fill="#1F2A21" dominant-baseline="central" >Public</text>
+  <rect x="770" y="22" width="26" height="18" rx="5" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="806" y="31.0" font-size="13" text-anchor="start" font-weight="400" fill="#1F2A21" dominant-baseline="central" >Client connecté</text>
+  <rect x="950" y="22" width="26" height="18" rx="5" fill="#F9D8D2" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="986" y="31.0" font-size="13" text-anchor="start" font-weight="400" fill="#1F2A21" dominant-baseline="central" >Administrateur</text>
+  <rect x="805.0" y="72" width="190" height="56" rx="10" fill="#E6E0CF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="900" y="91.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Accueil</text>
+  <text x="900" y="113.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/</text>
+  <polyline points="900,128 900,175.0" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="130,175.0 1670,175.0" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="130,175.0 130,222" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="350,175.0 350,222" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="570,175.0 570,222" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="790,175.0 790,222" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="1010,175.0 1010,222" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="1230,175.0 1230,222" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="1450,175.0 1450,222" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="1670,175.0 1670,222" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="35.0" y="222" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="130" y="241.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Conseils</text>
+  <text x="130" y="263.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/conseils</text>
+  <rect x="255.0" y="222" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="350" y="241.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Boutique</text>
+  <text x="350" y="263.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/boutique</text>
+  <rect x="475.0" y="222" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="570" y="241.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Précommande</text>
+  <text x="570" y="263.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/precommande</text>
+  <rect x="695.0" y="222" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="790" y="241.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Contact</text>
+  <text x="790" y="263.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/contact</text>
+  <rect x="915.0" y="222" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1010" y="241.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Panier</text>
+  <text x="1010" y="263.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/panier</text>
+  <rect x="1135.0" y="222" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1230" y="241.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Connexion, inscription</text>
+  <text x="1230" y="263.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/connexion</text>
+  <rect x="1355.0" y="222" width="190" height="56" rx="10" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1450" y="241.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Mon compte</text>
+  <text x="1450" y="263.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/compte</text>
+  <rect x="1575.0" y="222" width="190" height="56" rx="10" fill="#F9D8D2" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1670" y="241.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Administration</text>
+  <text x="1670" y="263.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/admin</text>
+  <polyline points="350,278 350,330 570,330 570,278" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="460,330 460,372" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="365.0" y="372" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="460" y="391.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Fiche plante</text>
+  <text x="460" y="413.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/plantes/{id}</text>
+  <polyline points="1010,278 1010,372" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="915.0" y="372" width="190" height="56" rx="10" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1010" y="391.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Validation</text>
+  <text x="1010" y="413.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/commande</text>
+  <polyline points="1340,250 1340,730" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="1340,250 1355,250" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="1340,330 1365,330" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1365.0" y="302" width="180" height="56" rx="10" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1455" y="321.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Mes informations</text>
+  <text x="1455" y="343.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/compte/informations</text>
+  <polyline points="1340,410 1365,410" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1365.0" y="382" width="180" height="56" rx="10" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1455" y="401.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Mes adresses</text>
+  <text x="1455" y="423.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/compte/adresses</text>
+  <polyline points="1340,490 1365,490" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1365.0" y="462" width="180" height="56" rx="10" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1455" y="481.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Mes commandes</text>
+  <text x="1455" y="503.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/compte/commandes</text>
+  <polyline points="1340,570 1365,570" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1365.0" y="542" width="180" height="56" rx="10" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1455" y="561.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Une commande</text>
+  <text x="1455" y="583.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/compte/commandes/{ref}</text>
+  <polyline points="1340,650 1365,650" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1365.0" y="622" width="180" height="56" rx="10" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1455" y="641.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Mes messages</text>
+  <text x="1455" y="663.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/compte/messages</text>
+  <polyline points="1340,730 1365,730" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1365.0" y="702" width="180" height="56" rx="10" fill="#BDF3DF" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1455" y="721.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Une conversation</text>
+  <text x="1455" y="743.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/compte/messages/{id}</text>
+  <polyline points="1560,250 1560,730" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="1560,250 1575,250" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <polyline points="1560,330 1585,330" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1585.0" y="302" width="180" height="56" rx="10" fill="#F9D8D2" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1675" y="321.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Plantes</text>
+  <text x="1675" y="343.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/admin/plantes</text>
+  <polyline points="1560,410 1585,410" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1585.0" y="382" width="180" height="56" rx="10" fill="#F9D8D2" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1675" y="401.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Une plante</text>
+  <text x="1675" y="423.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/admin/plantes/{id}</text>
+  <polyline points="1560,490 1585,490" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1585.0" y="462" width="180" height="56" rx="10" fill="#F9D8D2" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1675" y="481.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Commandes</text>
+  <text x="1675" y="503.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/admin/commandes</text>
+  <polyline points="1560,570 1585,570" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1585.0" y="542" width="180" height="56" rx="10" fill="#F9D8D2" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1675" y="561.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Messages</text>
+  <text x="1675" y="583.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/admin/messages</text>
+  <polyline points="1560,650 1585,650" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1585.0" y="622" width="180" height="56" rx="10" fill="#F9D8D2" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1675" y="641.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Clients</text>
+  <text x="1675" y="663.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/admin/clients</text>
+  <polyline points="1560,730 1585,730" fill="none" stroke="#1A3A1F" stroke-width="1.2"/>
+  <rect x="1585.0" y="702" width="180" height="56" rx="10" fill="#F9D8D2" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="1675" y="721.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Conseils</text>
+  <text x="1675" y="743.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/admin/conseils</text>
+  <text x="130" y="560.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1A3A1F" dominant-baseline="central" >Pied de page</text>
+  <rect x="35.0" y="592" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="130" y="611.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >CGUV</text>
+  <text x="130" y="633.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/cguv</text>
+  <rect x="255.0" y="592" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="350" y="611.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Mentions légales</text>
+  <text x="350" y="633.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/mentions-legales</text>
+  <rect x="475.0" y="592" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="570" y="611.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Cookies et données</text>
+  <text x="570" y="633.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >/cookies</text>
+  <rect x="695.0" y="592" width="190" height="56" rx="10" fill="#FBFAF6" stroke="#1A3A1F" stroke-width="1.5"/>
+  <text x="790" y="611.0" font-size="14" text-anchor="middle" font-weight="600" fill="#1F2A21" dominant-baseline="central" >Page introuvable</text>
+  <text x="790" y="633.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1F2A21" dominant-baseline="central" >toute autre adresse</text>
+</svg>

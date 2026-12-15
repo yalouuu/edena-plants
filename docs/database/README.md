@@ -2,6 +2,8 @@
 
 MySQL 8.4, managed by Doctrine migrations. Tables and columns are named in English.
 
+The [diagrams](../diagrams/README.md) show the conceptual and logical data models.
+
 ## Logical data model
 
 Primary keys are in bold, foreign keys start with `#`.
