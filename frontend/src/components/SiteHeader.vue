@@ -6,8 +6,10 @@ import { computed, ref } from "vue";
 import { RouterLink, useRouter } from "vue-router";
 import { Menu, ShoppingCart, UserRound, X } from "@lucide/vue";
 import { useAuthStore } from "@/stores/auth";
+import { useCartStore } from "@/stores/cart";
 
 const auth = useAuthStore();
+const cart = useCartStore();
 
 const publicLinks = [
   { to: { name: "home" }, label: "Accueil" },
@@ -55,10 +57,17 @@ useRouter().afterEach(() => {
       <div class="flex items-center gap-2 lg:gap-4">
         <RouterLink
           :to="{ name: 'cart' }"
-          aria-label="Panier"
-          class="rounded-full p-2 text-forest hover:bg-mint/30"
+          :aria-label="cart.count > 0 ? `Panier, ${cart.count} articles` : 'Panier'"
+          class="relative rounded-full p-2 text-forest hover:bg-mint/30"
         >
           <ShoppingCart class="size-7 lg:size-8" aria-hidden="true" />
+          <span
+            v-if="cart.count > 0"
+            aria-hidden="true"
+            class="absolute top-0 right-0 min-w-5 rounded-full bg-mint px-1 text-center text-sm font-semibold"
+          >
+            {{ cart.count }}
+          </span>
         </RouterLink>
 
         <RouterLink

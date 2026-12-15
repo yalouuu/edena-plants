@@ -198,7 +198,7 @@ describe("Login and registration forms", () => {
       form().find("li").should("have.length", 4);
       form()
         .find("li")
-        .each((rule) => cy.wrap(rule).should("contain.text", "✗"));
+        .each((rule) => cy.wrap(rule).should("contain.text", "(manquant)"));
       submitButton().should("be.disabled");
     });
 
@@ -211,7 +211,7 @@ describe("Login and registration forms", () => {
       it(`refuses a password without "${missing}"`, () => {
         cy.get("#register-password").type(value);
 
-        form().contains("li", missing).should("contain.text", "✗");
+        form().contains("li", missing).should("contain.text", "(manquant)");
         form().find("progress").should("have.value", 3);
         submitButton().should("be.disabled");
       });

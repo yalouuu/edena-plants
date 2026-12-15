@@ -5,6 +5,7 @@
 import { computed, watch } from "vue";
 import { RouterLink } from "vue-router";
 import { request } from "@/api/client";
+import AddToCart from "@/components/cart/AddToCart.vue";
 import PlantGallery from "@/components/plants/PlantGallery.vue";
 import PageTitle from "@/components/ui/PageTitle.vue";
 import RequestState from "@/components/ui/RequestState.vue";
@@ -52,6 +53,7 @@ watch(plant, (value) => {
           <p class="text-center text-2xl font-semibold text-forest">
             {{ formatPrice(plant.price) }}
           </p>
+          <AddToCart :plant="plant" />
         </div>
 
         <RouterLink :to="{ name: 'care-tips' }" class="btn-brand">

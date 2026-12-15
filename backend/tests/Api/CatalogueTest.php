@@ -85,6 +85,16 @@ final class CatalogueTest extends ApiTestCase
         self::assertCount(0, $this->api('GET', '/plants?species='.$species?->getId()));
     }
 
+    public function testItLoadsThePlantsOfACart(): void
+    {
+        $visible = $this->plantId('Monstera Starlight');
+        $hidden = $this->plantId('Alocasia Black Velvet');
+
+        $plants = $this->api('GET', "/plants?id[]=$visible&id[]=$hidden&itemsPerPage=50");
+
+        self::assertSame([$visible], array_column($plants, 'id'));
+    }
+
     public function testItListsTheFilterOptions(): void
     {
         self::assertSame(['Alocasia', 'Monstera'], array_column($this->api('GET', '/species'), 'name'));

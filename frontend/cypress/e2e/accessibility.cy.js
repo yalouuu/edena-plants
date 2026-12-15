@@ -51,6 +51,14 @@ describe("Accessibility", () => {
     });
   });
 
+  it("has no violation on a cart with plants", () => {
+    cy.visit("/panier", {
+      onBeforeLoad: ({ localStorage }) => localStorage.setItem("edena-cart", '{"1":2,"2":1}'),
+    });
+    cy.contains("Total estimé").should("be.visible");
+    cy.accessibilityViolations().should("deep.equal", []);
+  });
+
   it("detects a page broken on purpose", () => {
     // Guards the audit itself: without this test, a silent audit would look like a success.
     cy.visit("/connexion");
