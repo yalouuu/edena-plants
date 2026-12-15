@@ -1,44 +1,46 @@
-# EdanaPlants
+# Edena Plants
 
-This template should help get you started developing with Vue 3 in Vite.
+E-commerce website for rare, in vitro propagated plants (Monstera, Alocasia).
 
-## Recommended IDE Setup
+| Folder | Content |
+| --- | --- |
+| `frontend/` | Vue 3 single page application (Vite, Tailwind CSS, daisyUI) |
+| `backend/` | REST API (Symfony 7.4 LTS, API Platform, Doctrine, MySQL) |
+| `docs/` | Project documentation, diagrams, test plan and audits |
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+The user interface is in French. Code, database and documentation are in English.
 
-## Recommended Browser Setup
+## Requirements
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Node.js 22.18+ or 24.12+
+- PHP 8.4+ and Composer 2
+- Symfony CLI
+- Docker
 
-## Customize configuration
+## Getting started
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+1. Create the local environment file, then set your own passwords in it:
 
-## Project Setup
+   ```sh
+   cp .env.example .env
+   ```
 
-```sh
-npm install
-```
+2. Start MySQL (port 3309) and phpMyAdmin (port 8084):
 
-### Compile and Hot-Reload for Development
+   ```sh
+   docker compose up -d
+   ```
 
-```sh
-npm run dev
-```
+3. Start the front end on <http://localhost:5173>:
 
-### Compile and Minify for Production
+   ```sh
+   cd frontend
+   npm install
+   npm run dev
+   ```
 
-```sh
-npm run build
-```
+## Workflow
 
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+- One GitHub issue and one branch per feature, merged through a pull request.
+- Every feature ships with its tests: Cypress for the front end, PHPUnit for the API.
+- GitHub Actions must be green before merging.
