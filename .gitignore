@@ -1,5 +1,6 @@
 # Local secrets and database dumps
 /.env
+/.env.prod
 /backups/
 
 # Operating system and editor files
