@@ -1,15 +1,21 @@
 {
-  "name": "edanaplants",
+  "name": "edena-plants-frontend",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "vite preview --port 5173 --strictPort",
     "lint": "run-s \"lint:*\"",
-    "lint:oxlint": "oxlint . --fix",
-    "lint:eslint": "eslint . --fix --cache"
+    "lint:oxlint": "oxlint .",
+    "lint:eslint": "eslint . --cache",
+    "fix": "oxlint . --fix && eslint . --fix --cache",
+    "cypress:run": "cypress run",
+    "cypress:open": "cypress open",
+    "test:e2e": "npm run build && start-server-and-test preview http://localhost:5173 cypress:run",
+    "cypress:ci": "cypress run --browser chrome",
+    "test:e2e:ci": "npm run build && start-server-and-test preview http://localhost:5173 cypress:ci"
   },
   "dependencies": {
     "lucide-vue-next": "^1.0.0",
@@ -28,6 +34,7 @@
     "globals": "^17.12.0",
     "npm-run-all2": "^9.0.3",
     "oxlint": "~1.82.0",
+    "start-server-and-test": "^3.0.13",
     "tailwindcss": "^4.3.3",
     "vite": "^8.2.2",
     "vite-plugin-vue-devtools": "^8.2.1",
@@ -37,6 +44,6 @@
     "node": "^22.18.0 || >=24.12.0"
   },
   "allowScripts": {
-    "cypress@16.2.0": true
+    "cypress@16.5.1": true
   }
 }

@@ -1,6 +1,6 @@
 /* global cy:readonly, describe:readonly, it:readonly, beforeEach:readonly */
 
-const URL_CONNEXION = "http://localhost:5173/connexion";
+const URL_CONNEXION = "/connexion";
 
 const EMAIL = "test@edena.fr";
 const MOT_DE_PASSE = "Motdepasse12!";
