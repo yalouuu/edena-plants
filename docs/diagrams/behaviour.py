@@ -7,7 +7,7 @@ TIP, MESSAGE, CUSTOMER, PLANNED = "#FBF1BE", "#D5E3F8", "#DED9F6", "#FFFFFF"
 
 
 def use_cases(t):
-    d = Drawing(1800, 1000, t("Use cases", "Cas d'utilisation"))
+    d = Drawing(1800, 980, t("Use cases", "Cas d'utilisation"))
     d.box(210, 20, 1380, 900, CREAM, 10)
     d.text(900, 45, "Edena Plants", 19, weight=600, color=FOREST)
 
@@ -148,7 +148,7 @@ def edit_plant_sequence(t):
 
     notes = [
         (t("Steps 3 and 11: access refused", "Étapes 3 et 11 : accès refusé"),
-         t("a. No session: 401, then the login page\nb. Not an administrator: 403, then the account page\nThe scenario stops.",
+         t("a. No session: 401, login page\nb. Not an administrator: 403, account page\nThe scenario stops.",
            "a. Aucune session : 401, page de connexion\nb. Pas administrateur : 403, page du compte\nLe scénario s'arrête.")),
         (t("Steps 5 and 13: unknown plant", "Étapes 5 et 13 : plante inconnue"),
          t("The API answers 404, the front end shows\na message. The scenario stops.",
@@ -207,14 +207,14 @@ def edit_plant_activity(t):
     flow((170, 71), (170, admin - 27))
     action(170, admin, t("Open the plant", "Ouvrir la plante"))
     flow((170, admin + 27), (170, front - 27))
-    action(170, front, t("Request the plant", "Demander la plante"))
+    action(170, front, t("Request the plant", "Demander\nla plante"))
     flow((170, front + 27), (170, api - 27))
     action(170, api, t("Check the session\nand the role", "Vérifier la session\net le rôle"))
     flow((245, api), (322, api))
     decision(340, api)
     flow((340, api - 18), (340, front + 27))
     d.label(340, api - 70, t("[refused]", "[refusé]"), background=CREAM)
-    action(340, front, t("Show the login page\nor the account page", "Afficher la connexion\nou le compte"), error, 160)
+    action(340, front, t("Show the login page\nor the account page", "Page de connexion\nou du compte"), error, 160)
     flow((340, front - 27), (340, front_top + 13))
     stop(340, front_top)
     flow((340, api + 18), (340, database - 27))
@@ -248,7 +248,7 @@ def edit_plant_activity(t):
     decision(1420, api)
     flow((1420, api - 18), (1420, front + 27))
     d.label(1420, 500, t("[error]", "[erreur]"), background="#FFFFFF")
-    action(1420, front, t("Show an error\nmessage", "Afficher un message\nd'erreur"), error)
+    action(1420, front, t("Show an error\nmessage", "Afficher\nl'erreur"), error)
     flow((1420, front - 27), (1420, front_top + 13))
     stop(1420, front_top)
     flow((1438, api), (1650, api), (1650, front + 27))
@@ -261,7 +261,7 @@ def edit_plant_activity(t):
 
 
 def site_map(t):
-    d = Drawing(1800, 900, t("Site map", "Arborescence du site"))
+    d = Drawing(1800, 780, t("Site map", "Arborescence du site"))
 
     def page(x, y, label, path, color=CREAM, width=190):
         d.box(x - width / 2, y - 28, width, 56, color, 10)
@@ -303,7 +303,7 @@ def site_map(t):
     page(tops[2], top, t("Pre-order", "Précommande"), "/precommande")
     page(tops[3], top, "Contact", "/contact")
     page(tops[4], top, t("Cart", "Panier"), "/panier")
-    page(tops[5], top, t("Log in, sign up", "Connexion, inscription"), "/connexion")
+    page(tops[5], top, t("Log in, sign up", "Connexion, inscription"), "/connexion", width=204)
     page(tops[6], top, t("My account", "Mon compte"), "/compte", MINT)
     page(tops[7], top, "Administration", "/admin", "#F9D8D2")
 
