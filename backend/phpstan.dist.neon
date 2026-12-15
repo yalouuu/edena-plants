@@ -8,3 +8,6 @@ parameters:
     paths:
         - src/
         - tests/
+    symfony:
+        # Built by the cache warmup that runs before the analysis (see composer.json).
+        containerXmlPath: var/cache/test/App_KernelTestDebugContainer.xml

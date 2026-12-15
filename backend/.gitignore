@@ -26,3 +26,6 @@ phpstan.neon
 /phpunit.xml
 /.phpunit.cache/
 ###< phpunit/phpunit ###
+
+# Photos uploaded by the administrator or copied by the fixtures
+/public/uploads/
