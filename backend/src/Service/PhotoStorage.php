@@ -17,8 +17,8 @@ use Symfony\Component\HttpFoundation\File\File;
 final readonly class PhotoStorage
 {
     private const string PUBLIC_FOLDER = '/uploads/plants/';
-    private const int MAX_SIDE = 1600;
-    private const int QUALITY = 82;
+    private const int MAX_SIDE = 1200;
+    private const int QUALITY = 78;
 
     public function __construct(
         #[Autowire('%kernel.project_dir%/public')]

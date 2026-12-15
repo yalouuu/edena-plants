@@ -65,6 +65,7 @@ export async function request(method, path, body, accept = "application/json") {
   // A refused login also answers 401, but there is no session to close yet.
   if (response.status === 401 && path !== "/login") {
     onSessionExpired();
+    throw new ApiError(401, "Votre session a expiré. Reconnectez-vous.");
   }
   throw toApiError(response.status, data);
 }

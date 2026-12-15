@@ -112,7 +112,7 @@ final class AdminPlantTest extends ApiTestCase
         self::assertMatchesRegularExpression('#^/uploads/plants/[0-9a-f]{32}\.webp$#', $updated['photos'][0]['path']);
         $file = $this->publicFile($updated['photos'][0]['path']);
         self::assertSame('image/webp', mime_content_type($file));
-        self::assertSame([800, 1600], array_slice((array) getimagesize($file), 0, 2));
+        self::assertSame([600, 1200], array_slice((array) getimagesize($file), 0, 2));
         self::assertStringNotContainsString('SECRET-GPS', (string) file_get_contents($file));
 
         $this->api('DELETE', '/admin/photos/'.$updated['photos'][0]['id']);
