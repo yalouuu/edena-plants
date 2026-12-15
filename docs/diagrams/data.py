@@ -6,7 +6,7 @@ LINE = 21
 
 
 def classes(t):
-    d = Drawing(1800, 1000, t("Class diagram", "Diagramme de classes"))
+    d = Drawing(1800, 930, t("Class diagram", "Diagramme de classes"))
     boxes = {}
 
     def entity(name, x, y, attributes, operations=(), width=300):
@@ -73,8 +73,8 @@ def classes(t):
     link([(1660, 258), (1660, 520)], [(1674, 276, "*"), (1674, 504, "1")])
     link([(1635, 610), (1635, 780)], [(1649, 628, "*"), (1649, 764, "1")])
     d.text(800, 800, t("Full diamond: the part is deleted with its owner.", "Losange plein : l'élément est supprimé avec son propriétaire."), 14, "start")
-    d.text(800, 828, t("Each class also has an identifier, except OrderItem: its order and its plant identify it.",
-                       "Chaque classe a aussi un identifiant, sauf OrderItem, identifiée par sa commande et sa plante."), 14, "start")
+    d.text(800, 828, t("Each class has an identifier, except OrderItem: its order and its plant identify it.",
+                       "Chaque classe a un identifiant, sauf OrderItem : sa commande et sa plante suffisent."), 14, "start")
     d.text(800, 856, t("The getters and setters are not shown.", "Les accesseurs ne sont pas représentés."), 14, "start")
     return d
 
@@ -161,7 +161,7 @@ def conceptual_model(t):
 
 
 def logical_model(t):
-    d = Drawing(1800, 1000, t("Logical data model", "Modèle logique de données"))
+    d = Drawing(1800, 950, t("Logical data model", "Modèle logique de données"))
     table(d, "role", 30, 40, ["*id", "code", "label"])
     table(d, "user_account", 400, 40,
           ["*id", "email", "password", "first_name", "last_name", "created_at", "banned_at", "deleted_at", "#role_id"], 220)

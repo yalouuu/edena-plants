@@ -7,6 +7,8 @@ INK = "#1F2A21"
 SAND = "#E6E0CF"
 CREAM = "#FBFAF6"
 MINT = "#BDF3DF"
+# The diagrams are also projected on a screen: the text must stay readable from far away.
+TEXT_SCALE = 1.25
 
 
 class Drawing:
@@ -21,6 +23,7 @@ class Drawing:
 
     def text(self, x, y, content, size=14, anchor="middle", weight=400, color=INK, style=""):
         """Writes one line, or several lines centred on y when the content has line breaks."""
+        size *= TEXT_SCALE
         lines = content.split("\n")
         top = y - (len(lines) - 1) * size * 0.6
         for index, line in enumerate(lines):
@@ -47,9 +50,9 @@ class Drawing:
 
     def label(self, x, y, content, size=12, anchor="middle", background="#FFFFFF"):
         """Text above a line: a background keeps it readable."""
-        width = max(len(line) for line in content.split("\n")) * size * 0.56 + 6
+        width = max(len(line) for line in content.split("\n")) * size * TEXT_SCALE * 0.52 + 1
         left = {"middle": x - width / 2, "start": x - 3, "end": x - width + 3}[anchor]
-        height = size * 1.25 * len(content.split("\n"))
+        height = size * TEXT_SCALE * 1.25 * len(content.split("\n"))
         self.add(f'<rect x="{left:.1f}" y="{y - height / 2:.1f}" width="{width:.1f}" height="{height:.1f}" fill="{background}"/>')
         self.text(x, y, content, size, anchor)
 
