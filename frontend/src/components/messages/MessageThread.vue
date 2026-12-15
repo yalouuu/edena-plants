@@ -14,6 +14,7 @@ const props = defineProps({
   path: { type: String, required: true },
   customerName: { type: String, required: true },
   isShop: { type: Boolean, default: false },
+  canReply: { type: Boolean, default: true },
 });
 const conversation = defineModel({ type: Object, required: true });
 
@@ -40,7 +41,7 @@ const reply = useAction(async () => {
     </li>
   </ol>
 
-  <form class="mt-8 flex flex-col gap-4" novalidate @submit.prevent="reply.run()">
+  <form v-if="canReply" class="mt-8 flex flex-col gap-4" novalidate @submit.prevent="reply.run()">
     <TextArea
       id="reply"
       v-model="content"

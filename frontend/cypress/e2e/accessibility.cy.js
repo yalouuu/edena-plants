@@ -50,6 +50,12 @@ describe("Accessibility", () => {
     ["admin", "/admin/plantes"],
     ["admin", "/admin/plantes/nouvelle"],
     ["admin", "/admin/plantes/1"],
+    ["admin", "/admin/commandes"],
+    ["admin", "/admin/commandes/EP-0000000001"],
+    ["admin", "/admin/messages"],
+    ["admin", "/admin/messages/1"],
+    ["admin", "/admin/clients"],
+    ["admin", "/admin/conseils"],
   ].forEach(([role, page]) => {
     it(`has no violation on ${page} (${role})`, () => {
       cy.stubAccount();

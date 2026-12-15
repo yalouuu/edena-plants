@@ -3,16 +3,13 @@
  * Steps of an order, from its creation to the delivery.
  */
 import { computed } from "vue";
+import { ORDER_STATUSES } from "@/utils/orderStatuses";
 
 const props = defineProps({ status: { type: Object, required: true } });
 
-const STEPS = [
-  { code: "pending", label: "En attente" },
-  { code: "confirmed", label: "Validée" },
-  { code: "preparing", label: "En préparation" },
-  { code: "shipped", label: "En transit" },
-  { code: "delivered", label: "Livrée" },
-];
+const STEPS = Object.entries(ORDER_STATUSES)
+  .filter(([code]) => code !== "cancelled")
+  .map(([code, label]) => ({ code, label }));
 
 const currentIndex = computed(() => STEPS.findIndex(({ code }) => code === props.status.code));
 </script>

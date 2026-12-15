@@ -5,7 +5,13 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Put;
+use App\Dto\CareTipInput;
+use App\State\CareTipProcessor;
+use App\State\DeletionProcessor;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -17,6 +23,14 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [new GetCollection()],
     order: ['position' => 'ASC'],
     paginationEnabled: false,
+)]
+#[ApiResource(
+    operations: [
+        new Post(uriTemplate: '/admin/care_tips', input: CareTipInput::class, processor: CareTipProcessor::class),
+        new Put(uriTemplate: '/admin/care_tips/{id}', input: CareTipInput::class, processor: CareTipProcessor::class),
+        new Delete(uriTemplate: '/admin/care_tips/{id}', processor: DeletionProcessor::class),
+    ],
+    security: "is_granted('ROLE_ADMIN')",
 )]
 #[ORM\Entity]
 #[ORM\Table(name: 'care_tip')]

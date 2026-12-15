@@ -70,6 +70,12 @@ Cypress.Commands.add("stubBackOffice", () => {
   cy.intercept("GET", "/api/admin/plants?*", { fixture: "admin-plants.json" }).as("adminPlants");
   cy.intercept("GET", /\/api\/admin\/plants\/\d+$/, { fixture: "admin-plant.json" });
   cy.intercept("GET", "/api/admin/varieties", { fixture: "admin-varieties.json" });
+  cy.intercept("GET", "/api/admin/orders?*", { fixture: "admin-orders.json" }).as("adminOrders");
+  cy.intercept("GET", "/api/admin/orders/EP-*", { fixture: "admin-order.json" });
+  cy.intercept("GET", "/api/admin/users?*", { fixture: "admin-users.json" }).as("adminUsers");
+  cy.intercept("GET", "/api/admin/conversations?*", { fixture: "admin-conversations.json" });
+  cy.intercept("POST", "/api/admin/conversations/*/read", { fixture: "admin-conversation.json" });
+  cy.intercept("GET", "/api/care_tips", { fixture: "care-tips.json" });
 });
 
 /** Simulates the personal data of a customer. */

@@ -4,14 +4,19 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Dto\AccountDeletionInput;
 use App\Dto\PasswordChangeInput;
 use App\Dto\RegistrationInput;
 use App\State\AccountDeletionProcessor;
+use App\State\BanProcessor;
 use App\State\CurrentUserProvider;
 use App\State\PasswordChangeProcessor;
 use App\State\RegistrationProcessor;
@@ -72,6 +77,22 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
     normalizationContext: ['groups' => ['user:read']],
 )]
+// Back office: the customers, without their addresses nor anything about their password.
+#[ApiResource(
+    operations: [
+        new GetCollection(
+            uriTemplate: '/admin/users',
+            parameters: [
+                'search' => new QueryParameter(filter: new PartialSearchFilter(), property: 'email'),
+            ],
+        ),
+        new Post(uriTemplate: '/admin/users/{id}/ban', status: 200, read: true, deserialize: false, throwOnNotFound: true, processor: BanProcessor::class),
+        new Delete(uriTemplate: '/admin/users/{id}/ban', status: 200, processor: BanProcessor::class),
+    ],
+    normalizationContext: ['groups' => ['user:read', 'user:admin']],
+    order: ['id' => 'DESC'],
+    security: "is_granted('ROLE_ADMIN')",
+)]
 #[UniqueEntity('email', message: 'Cette adresse mail est déjà utilisée.')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -126,7 +147,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->id;
     }
 
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'order:admin'])]
     public function getEmail(): string
     {
         return $this->email;
@@ -144,7 +165,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->email;
     }
 
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'order:admin'])]
     public function getFirstName(): string
     {
         return $this->firstName;
@@ -156,7 +177,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->firstName = $firstName;
     }
 
-    #[Groups(['user:read'])]
+    #[Groups(['user:read', 'order:admin'])]
     public function getLastName(): string
     {
         return $this->lastName;
@@ -203,11 +224,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
     }
 
+    #[Groups(['user:admin'])]
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
     }
 
+    #[Groups(['user:admin'])]
     public function isBanned(): bool
     {
         return null !== $this->bannedAt;
@@ -223,6 +246,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->bannedAt = null;
     }
 
+    #[Groups(['user:admin'])]
     public function isDeleted(): bool
     {
         return null !== $this->deletedAt;

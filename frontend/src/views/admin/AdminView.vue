@@ -6,7 +6,13 @@ import { RouterLink, RouterView, useRoute } from "vue-router";
 
 const route = useRoute();
 
-const sections = [{ name: "admin-plants", label: "Plantes", details: ["admin-plant"] }];
+const sections = [
+  { name: "admin-plants", label: "Plantes", details: ["admin-plant"] },
+  { name: "admin-orders", label: "Commandes", details: ["admin-order"] },
+  { name: "admin-conversations", label: "Messages", details: ["admin-conversation"] },
+  { name: "admin-users", label: "Clients" },
+  { name: "admin-care-tips", label: "Conseils" },
+];
 
 /** A section stays highlighted on its detail pages. */
 const isActive = ({ name, details = [] }) => [name, ...details].includes(route.name);

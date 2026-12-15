@@ -1,0 +1,19 @@
+{
+  "@context": "/api/contexts/Conversation2",
+  "@id": "/api/admin/conversations",
+  "@type": "Collection",
+  "totalItems": 1,
+  "member": [
+    {
+      "@id": "/api/me/conversations/15",
+      "@type": "Conversation",
+      "id": 1,
+      "createdAt": "2026-12-15T13:27:04+00:00",
+      "subject": "Question sur l’arrosage",
+      "contactName": "Julien Martin",
+      "contactEmail": "julien@edena.test",
+      "hasAccount": true,
+      "unreadCount": 1
+    }
+  ]
+}
