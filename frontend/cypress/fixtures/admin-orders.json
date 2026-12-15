@@ -1,0 +1,175 @@
+{
+  "@context": "/api/contexts/Order2",
+  "@id": "/api/admin/orders",
+  "@type": "Collection",
+  "totalItems": 2,
+  "member": [
+    {
+      "@id": "/api/admin/orders/EP-0000000001",
+      "@type": "Order",
+      "reference": "EP-0000000001",
+      "createdAt": "2026-12-15T13:27:04+00:00",
+      "total": "139.97",
+      "shippingName": "Camille Durand",
+      "shippingStreet": "4 place du Marché",
+      "shippingPostalCode": "69002",
+      "shippingCity": "Lyon",
+      "shippingCountry": "FR",
+      "items": [
+        {
+          "@type": "OrderItem",
+          "@id": "/api/.well-known/genid/46e7685e64e08289c7ed",
+          "unitPrice": "39.99",
+          "plant": {
+            "@type": "Plant",
+            "@id": "/api/plants/71",
+            "id": 71,
+            "photos": [
+              {
+                "@id": "/api/plant_photos/71",
+                "@type": "PlantPhoto",
+                "id": 71,
+                "path": "/uploads/plants/monstera-starlight.webp",
+                "altText": "Monstera Starlight aux trois feuilles marbrées de crème, vue de dessus"
+              },
+              {
+                "@id": "/api/plant_photos/72",
+                "@type": "PlantPhoto",
+                "id": 72,
+                "path": "/uploads/plants/monstera-starlight-large.webp",
+                "altText": "Monstera Starlight avec une feuille à moitié crème"
+              }
+            ],
+            "variety": {
+              "@id": "/api/variety2s/57",
+              "@type": "Variety2",
+              "name": "Monstera Starlight"
+            },
+            "sizeCm": 15
+          },
+          "quantity": 2
+        },
+        {
+          "@type": "OrderItem",
+          "@id": "/api/.well-known/genid/01ac4bda37a6e746a736",
+          "unitPrice": "59.99",
+          "plant": {
+            "@type": "Plant",
+            "@id": "/api/plants/73",
+            "id": 73,
+            "photos": [
+              {
+                "@id": "/api/plant_photos/74",
+                "@type": "PlantPhoto",
+                "id": 74,
+                "path": "/uploads/plants/monstera-white-monster.webp",
+                "altText": "Monstera White Monster aux feuilles finement mouchetées de blanc"
+              }
+            ],
+            "variety": {
+              "@id": "/api/variety2s/58",
+              "@type": "Variety2",
+              "name": "Monstera White Monster"
+            },
+            "sizeCm": 15
+          },
+          "quantity": 1
+        }
+      ],
+      "user": {
+        "@id": "/api/me",
+        "@type": "User",
+        "email": "camille@edena.test",
+        "firstName": "Camille",
+        "lastName": "Durand"
+      },
+      "status": {
+        "@type": "OrderStatus",
+        "@id": "/api/.well-known/genid/23bd6c34497d423ce0bd",
+        "code": "confirmed",
+        "label": "Validée"
+      },
+      "shippingCost": "0.00"
+    },
+    {
+      "@id": "/api/admin/orders/EP-0000000002",
+      "@type": "Order",
+      "reference": "EP-0000000002",
+      "createdAt": "2026-12-15T13:27:04+00:00",
+      "total": "45.14",
+      "shippingName": "Julien Martin",
+      "shippingStreet": "12 rue des Lilas",
+      "shippingPostalCode": "35000",
+      "shippingCity": "Rennes",
+      "shippingCountry": "FR",
+      "items": [
+        {
+          "@type": "OrderItem",
+          "@id": "/api/.well-known/genid/8c87b691ccb30f516bf2",
+          "unitPrice": "39.99",
+          "plant": {
+            "@type": "Plant",
+            "@id": "/api/plants/71",
+            "id": 71,
+            "photos": [
+              {
+                "@id": "/api/plant_photos/71",
+                "@type": "PlantPhoto",
+                "id": 71,
+                "path": "/uploads/plants/monstera-starlight.webp",
+                "altText": "Monstera Starlight aux trois feuilles marbrées de crème, vue de dessus"
+              },
+              {
+                "@id": "/api/plant_photos/72",
+                "@type": "PlantPhoto",
+                "id": 72,
+                "path": "/uploads/plants/monstera-starlight-large.webp",
+                "altText": "Monstera Starlight avec une feuille à moitié crème"
+              }
+            ],
+            "variety": {
+              "@id": "/api/variety2s/57",
+              "@type": "Variety2",
+              "name": "Monstera Starlight"
+            },
+            "sizeCm": 15
+          },
+          "quantity": 1
+        }
+      ],
+      "user": {
+        "@id": "/api/me",
+        "@type": "User",
+        "email": "julien@edena.test",
+        "firstName": "Julien",
+        "lastName": "Martin"
+      },
+      "status": {
+        "@type": "OrderStatus",
+        "@id": "/api/.well-known/genid/270aac83f3eb3dd030f5",
+        "code": "delivered",
+        "label": "Reçue"
+      },
+      "shippingCost": "5.15"
+    }
+  ],
+  "search": {
+    "@type": "IriTemplate",
+    "template": "/api/admin/orders{?status,search}",
+    "variableRepresentation": "BasicRepresentation",
+    "mapping": [
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "status",
+        "property": "status.code",
+        "required": false
+      },
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "search",
+        "property": "reference",
+        "required": false
+      }
+    ]
+  }
+}

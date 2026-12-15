@@ -10,6 +10,7 @@ import { useId, useTemplateRef } from "vue";
 defineProps({
   title: { type: String, required: true },
   confirmLabel: { type: String, default: "Supprimer" },
+  dismissLabel: { type: String, default: "Annuler" },
   isPending: { type: Boolean, default: false },
   // True for a form that destroys nothing: the button is not red.
   isSafe: { type: Boolean, default: false },
@@ -35,7 +36,7 @@ defineExpose({
       <h2 :id="titleId" class="text-xl">{{ title }}</h2>
       <slot />
       <div class="flex flex-wrap justify-end gap-3">
-        <button type="button" class="btn-plain" @click="dialog.close()">Annuler</button>
+        <button type="button" class="btn-plain" @click="dialog.close()">{{ dismissLabel }}</button>
         <button
           type="submit"
           :class="isSafe ? 'btn-brand' : 'btn-danger'"

@@ -4,12 +4,18 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Dto\OrderInput;
+use App\Dto\OrderStatusInput;
+use App\State\OrderStatusProcessor;
 use App\State\PlaceOrderProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -32,6 +38,23 @@ use Symfony\Component\Serializer\Attribute\Groups;
     normalizationContext: ['groups' => ['order:read']],
     order: ['createdAt' => 'DESC', 'id' => 'DESC'],
     security: "is_granted('ROLE_CUSTOMER')",
+)]
+// Back office: the orders of every customer.
+#[ApiResource(
+    operations: [
+        new GetCollection(
+            uriTemplate: '/admin/orders',
+            parameters: [
+                'status' => new QueryParameter(filter: new ExactFilter(), property: 'status.code'),
+                'search' => new QueryParameter(filter: new PartialSearchFilter(), property: 'reference'),
+            ],
+        ),
+        new Get(uriTemplate: '/admin/orders/{reference}'),
+        new Put(uriTemplate: '/admin/orders/{reference}/status', input: OrderStatusInput::class, processor: OrderStatusProcessor::class),
+    ],
+    normalizationContext: ['groups' => ['order:read', 'order:admin']],
+    order: ['createdAt' => 'DESC', 'id' => 'DESC'],
+    security: "is_granted('ROLE_ADMIN')",
 )]
 #[ORM\Entity]
 #[ORM\Table(name: 'customer_order')]
@@ -131,6 +154,7 @@ class Order
         return $this->createdAt;
     }
 
+    #[Groups(['order:admin'])]
     public function getUser(): User
     {
         return $this->user;

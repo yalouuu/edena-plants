@@ -1,0 +1,77 @@
+{
+  "@context": "/api/contexts/User2",
+  "@id": "/api/admin/users",
+  "@type": "Collection",
+  "totalItems": 4,
+  "member": [
+    {
+      "@id": "/api/me",
+      "@type": "User",
+      "id": 4,
+      "createdAt": "2026-12-15T13:27:04+00:00",
+      "email": "camille@edena.test",
+      "firstName": "Camille",
+      "lastName": "Durand",
+      "roles": [
+        "ROLE_CUSTOMER"
+      ],
+      "banned": false,
+      "deleted": false
+    },
+    {
+      "@id": "/api/me",
+      "@type": "User",
+      "id": 3,
+      "createdAt": "2026-12-15T13:27:03+00:00",
+      "email": "julien@edena.test",
+      "firstName": "Julien",
+      "lastName": "Martin",
+      "roles": [
+        "ROLE_CUSTOMER"
+      ],
+      "banned": false,
+      "deleted": false
+    },
+    {
+      "@id": "/api/me",
+      "@type": "User",
+      "id": 2,
+      "createdAt": "2026-12-15T13:27:03+00:00",
+      "email": "banned@edena.test",
+      "firstName": "Compte",
+      "lastName": "Banni",
+      "roles": [
+        "ROLE_CUSTOMER"
+      ],
+      "banned": true,
+      "deleted": false
+    },
+    {
+      "@id": "/api/me",
+      "@type": "User",
+      "id": 1,
+      "createdAt": "2026-12-15T13:27:03+00:00",
+      "email": "admin@edena.test",
+      "firstName": "Admin",
+      "lastName": "Edena",
+      "roles": [
+        "ROLE_ADMIN"
+      ],
+      "banned": false,
+      "deleted": false
+    }
+  ],
+  "search": {
+    "@type": "IriTemplate",
+    "template": "/api/admin/users{?search}",
+    "variableRepresentation": "BasicRepresentation",
+    "mapping": [
+      {
+        "@type": "IriTemplateMapping",
+        "variable": "search",
+        "property": "email",
+        "required": false
+      }
+    ]
+  }
+}

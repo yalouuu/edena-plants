@@ -22,6 +22,7 @@ class OrderStatus
     public const string SHIPPED = 'shipped';
     public const string DELIVERED = 'delivered';
     public const string CANCELLED = 'cancelled';
+    public const array CODES = [self::PENDING, self::CONFIRMED, self::PREPARING, self::SHIPPED, self::DELIVERED, self::CANCELLED];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

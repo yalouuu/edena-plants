@@ -1,0 +1,23 @@
+{
+  "id": 1,
+  "createdAt": "2026-12-15T13:27:04+00:00",
+  "messages": [
+    {
+      "id": 29,
+      "createdAt": "2026-12-15T13:27:04+00:00",
+      "content": "Bonjour, à quelle fréquence faut-il arroser la Monstera Starlight en hiver ?",
+      "fromShop": false
+    },
+    {
+      "id": 30,
+      "createdAt": "2026-12-15T13:27:04+00:00",
+      "content": "Bonjour Julien, attendez que le substrat soit sec sur deux centimètres, soit environ tous les dix jours.",
+      "fromShop": true
+    }
+  ],
+  "subject": "Question sur l’arrosage",
+  "contactName": "Julien Martin",
+  "contactEmail": "julien@edena.test",
+  "hasAccount": true,
+  "unreadCount": 0
+}

@@ -12,10 +12,12 @@ use App\Dto\ContactInput;
 use App\Dto\MessageInput;
 use App\State\ContactProcessor;
 use App\State\ConversationReplyProcessor;
+use App\State\MarkAsReadProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -49,6 +51,31 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
     normalizationContext: ['groups' => ['conversation:read']],
     order: ['id' => 'DESC'],
+)]
+// Back office: the conversations of everyone, visitors included.
+#[ApiResource(
+    operations: [
+        new GetCollection(uriTemplate: '/admin/conversations', normalizationContext: ['groups' => ['conversation:read', 'conversation:admin']]),
+        new Get(uriTemplate: '/admin/conversations/{id}'),
+        new Post(
+            uriTemplate: '/admin/conversations/{id}/messages',
+            input: MessageInput::class,
+            read: true,
+            throwOnNotFound: true,
+            processor: ConversationReplyProcessor::class,
+        ),
+        new Post(
+            uriTemplate: '/admin/conversations/{id}/read',
+            status: 200,
+            read: true,
+            deserialize: false,
+            throwOnNotFound: true,
+            processor: MarkAsReadProcessor::class,
+        ),
+    ],
+    normalizationContext: ['groups' => ['conversation:read', 'conversation:item', 'conversation:admin']],
+    order: ['id' => 'DESC'],
+    security: "is_granted('ROLE_ADMIN')",
 )]
 #[ORM\Entity]
 #[ORM\Table(name: 'conversation')]
@@ -102,11 +129,13 @@ class Conversation
         return $this->subject;
     }
 
+    #[Groups(['conversation:admin'])]
     public function getContactName(): string
     {
         return $this->contactName;
     }
 
+    #[Groups(['conversation:admin'])]
     public function getContactEmail(): string
     {
         return $this->contactEmail;
@@ -121,6 +150,21 @@ class Conversation
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    /** A visitor without an account can only be answered by email. */
+    #[Groups(['conversation:admin'])]
+    #[SerializedName('hasAccount')]
+    public function hasAccount(): bool
+    {
+        return null !== $this->user;
+    }
+
+    /** Messages of the customer that the shop has not read yet. */
+    #[Groups(['conversation:admin'])]
+    public function getUnreadCount(): int
+    {
+        return $this->messages->filter(static fn (Message $message): bool => !$message->isFromShop() && null === $message->getReadAt())->count();
     }
 
     /** @return Collection<int, Message> */
