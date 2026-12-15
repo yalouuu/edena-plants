@@ -1,0 +1,174 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Entity;
+
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+
+/**
+ * Product sold by the shop: a variety, in a given size, with its own price and stock.
+ */
+#[ORM\Entity]
+#[ORM\Table(name: 'plant')]
+class Plant
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column]
+    private \DateTimeImmutable $createdAt;
+
+    /** @var Collection<int, PlantPhoto> */
+    #[ORM\OneToMany(targetEntity: PlantPhoto::class, mappedBy: 'plant', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    #[ORM\OrderBy(['position' => 'ASC'])]
+    private Collection $photos;
+
+    /**
+     * @param numeric-string $price  amount in euros, taxes included
+     * @param int            $sizeCm height of the plant in centimetres
+     */
+    public function __construct(
+        #[ORM\ManyToOne]
+        #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
+        #[Assert\NotNull]
+        private Variety $variety,
+        #[ORM\ManyToOne]
+        #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
+        #[Assert\NotNull]
+        private PlantStatus $status,
+        #[ORM\Column(type: Types::DECIMAL, precision: 8, scale: 2)]
+        #[Assert\NotBlank]
+        #[Assert\Regex('/^\d{1,6}(\.\d{1,2})?$/', message: 'Le prix doit être un montant positif avec deux décimales au plus.')]
+        private string $price,
+        #[ORM\Column(type: Types::SMALLINT)]
+        #[Assert\Range(min: 1, max: 500)]
+        private int $sizeCm,
+        #[ORM\Column]
+        #[Assert\Range(min: 0, max: 100000)]
+        private int $stock,
+        #[ORM\Column(length: 255)]
+        #[Assert\NotBlank]
+        #[Assert\Length(max: 255)]
+        private string $summary,
+    ) {
+        $this->createdAt = new \DateTimeImmutable();
+        $this->photos = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getVariety(): Variety
+    {
+        return $this->variety;
+    }
+
+    public function setVariety(Variety $variety): void
+    {
+        $this->variety = $variety;
+    }
+
+    public function getStatus(): PlantStatus
+    {
+        return $this->status;
+    }
+
+    public function setStatus(PlantStatus $status): void
+    {
+        $this->status = $status;
+    }
+
+    /** @return numeric-string */
+    public function getPrice(): string
+    {
+        return $this->price;
+    }
+
+    /** @param numeric-string $price */
+    public function setPrice(string $price): void
+    {
+        $this->price = $price;
+    }
+
+    public function getSizeCm(): int
+    {
+        return $this->sizeCm;
+    }
+
+    public function setSizeCm(int $sizeCm): void
+    {
+        $this->sizeCm = $sizeCm;
+    }
+
+    public function getStock(): int
+    {
+        return $this->stock;
+    }
+
+    public function setStock(int $stock): void
+    {
+        $this->stock = $stock;
+    }
+
+    public function getSummary(): string
+    {
+        return $this->summary;
+    }
+
+    public function setSummary(string $summary): void
+    {
+        $this->summary = $summary;
+    }
+
+    public function getCreatedAt(): \DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    /** @return Collection<int, PlantPhoto> */
+    public function getPhotos(): Collection
+    {
+        return $this->photos;
+    }
+
+    /**
+     * Tells whether a customer can order the requested quantity right now.
+     */
+    public function canBeOrdered(int $quantity): bool
+    {
+        return $quantity > 0
+            && $quantity <= $this->stock
+            && in_array($this->status->getCode(), [PlantStatus::AVAILABLE, PlantStatus::PRE_ORDER], true);
+    }
+
+    /**
+     * Reserves units for an order.
+     *
+     * @throws \DomainException when the stock is too low
+     */
+    public function removeFromStock(int $quantity): void
+    {
+        if (!$this->canBeOrdered($quantity)) {
+            throw new \DomainException(sprintf('Not enough stock for plant %d.', $this->id ?? 0));
+        }
+
+        $this->stock -= $quantity;
+    }
+
+    /**
+     * Puts units back on sale, for example after a cancelled order.
+     */
+    public function returnToStock(int $quantity): void
+    {
+        $this->stock += max(0, $quantity);
+    }
+}

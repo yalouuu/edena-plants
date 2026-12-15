@@ -1,0 +1,187 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Entity;
+
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints as Assert;
+
+/**
+ * Customer or administrator account.
+ */
+#[ORM\Entity]
+#[ORM\Table(name: 'user_account')]
+#[UniqueEntity('email', message: 'Cette adresse mail est déjà utilisée.')]
+class User implements UserInterface, PasswordAuthenticatedUserInterface
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    /** Hashed password: the plain value is never stored. */
+    #[ORM\Column(length: 255)]
+    private string $password = '';
+
+    #[ORM\Column]
+    private \DateTimeImmutable $createdAt;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $bannedAt = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $deletedAt = null;
+
+    /** @var Collection<int, Address> */
+    #[ORM\OneToMany(targetEntity: Address::class, mappedBy: 'user', cascade: ['persist', 'remove'], orphanRemoval: true)]
+    private Collection $addresses;
+
+    /** @param non-empty-string $email */
+    public function __construct(
+        #[ORM\Column(length: 180, unique: true)]
+        #[Assert\NotBlank]
+        #[Assert\Email]
+        #[Assert\Length(max: 180)]
+        private string $email,
+        #[ORM\Column(length: 50)]
+        #[Assert\NotBlank]
+        #[Assert\Length(max: 50)]
+        private string $firstName,
+        #[ORM\Column(length: 50)]
+        #[Assert\NotBlank]
+        #[Assert\Length(max: 50)]
+        private string $lastName,
+        #[ORM\ManyToOne]
+        #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
+        private Role $role,
+    ) {
+        $this->createdAt = new \DateTimeImmutable();
+        $this->addresses = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    /** @param non-empty-string $email */
+    public function setEmail(string $email): void
+    {
+        $this->email = $email;
+    }
+
+    /** @return non-empty-string */
+    public function getUserIdentifier(): string
+    {
+        return $this->email;
+    }
+
+    public function getFirstName(): string
+    {
+        return $this->firstName;
+    }
+
+    public function setFirstName(string $firstName): void
+    {
+        $this->firstName = $firstName;
+    }
+
+    public function getLastName(): string
+    {
+        return $this->lastName;
+    }
+
+    public function setLastName(string $lastName): void
+    {
+        $this->lastName = $lastName;
+    }
+
+    public function getRole(): Role
+    {
+        return $this->role;
+    }
+
+    public function setRole(Role $role): void
+    {
+        $this->role = $role;
+    }
+
+    /** @return list<string> */
+    public function getRoles(): array
+    {
+        return [$this->role->getCode()];
+    }
+
+    public function getPassword(): string
+    {
+        return $this->password;
+    }
+
+    public function setPassword(string $hashedPassword): void
+    {
+        $this->password = $hashedPassword;
+    }
+
+    /**
+     * Required by Symfony 7.4, but nothing to erase: the plain password never reaches the entity.
+     */
+    #[\Deprecated]
+    public function eraseCredentials(): void
+    {
+    }
+
+    public function getCreatedAt(): \DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function isBanned(): bool
+    {
+        return null !== $this->bannedAt;
+    }
+
+    public function ban(): void
+    {
+        $this->bannedAt ??= new \DateTimeImmutable();
+    }
+
+    public function unban(): void
+    {
+        $this->bannedAt = null;
+    }
+
+    public function isDeleted(): bool
+    {
+        return null !== $this->deletedAt;
+    }
+
+    /** @return Collection<int, Address> */
+    public function getAddresses(): Collection
+    {
+        return $this->addresses;
+    }
+
+    /**
+     * Erases personal data while keeping the row, so past orders stay valid for accounting.
+     */
+    public function anonymize(): void
+    {
+        $this->email = sprintf('deleted-%s@example.invalid', bin2hex(random_bytes(8)));
+        $this->firstName = 'Compte';
+        $this->lastName = 'supprimé';
+        $this->password = '';
+        $this->addresses->clear();
+        $this->deletedAt = new \DateTimeImmutable();
+    }
+}
