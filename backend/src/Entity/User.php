@@ -4,12 +4,19 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Post;
+use App\Dto\RegistrationInput;
+use App\State\CurrentUserProvider;
+use App\State\RegistrationProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -17,6 +24,22 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'user_account')]
+#[ApiResource(
+    operations: [
+        new Post(
+            uriTemplate: '/register',
+            input: RegistrationInput::class,
+            processor: RegistrationProcessor::class,
+        ),
+        new Get(
+            uriTemplate: '/me',
+            uriVariables: [],
+            security: "is_granted('ROLE_CUSTOMER')",
+            provider: CurrentUserProvider::class,
+        ),
+    ],
+    normalizationContext: ['groups' => ['user:read']],
+)]
 #[UniqueEntity('email', message: 'Cette adresse mail est déjà utilisée.')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
@@ -65,11 +88,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->addresses = new ArrayCollection();
     }
 
+    #[Groups(['user:read'])]
     public function getId(): ?int
     {
         return $this->id;
     }
 
+    #[Groups(['user:read'])]
     public function getEmail(): string
     {
         return $this->email;
@@ -87,6 +112,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->email;
     }
 
+    #[Groups(['user:read'])]
     public function getFirstName(): string
     {
         return $this->firstName;
@@ -97,6 +123,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->firstName = $firstName;
     }
 
+    #[Groups(['user:read'])]
     public function getLastName(): string
     {
         return $this->lastName;
@@ -118,6 +145,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /** @return list<string> */
+    #[Groups(['user:read'])]
     public function getRoles(): array
     {
         return [$this->role->getCode()];

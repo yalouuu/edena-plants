@@ -21,6 +21,7 @@
     "@fontsource/libre-baskerville": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
     "@lucide/vue": "^1.92.0",
+    "pinia": "^4.1.0",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
   },

@@ -1,10 +1,18 @@
 <script setup>
 import { computed, ref } from "vue";
 import { isValidEmail, PASSWORD_RULES } from "@/utils/validation";
-import PasswordField from "./PasswordField.vue";
+import PasswordField from "@/components/form/PasswordField.vue";
+import TextField from "@/components/form/TextField.vue";
 
+const props = defineProps({
+  isPending: { type: Boolean, default: false },
+  // Messages sent by the API, for example when the email is already used.
+  errors: { type: Object, default: () => ({}) },
+});
 const emit = defineEmits(["submit"]);
 
+const firstName = ref("");
+const lastName = ref("");
 const email = ref("");
 const emailConfirmation = ref("");
 const password = ref("");
@@ -20,19 +28,50 @@ const metRulesCount = computed(() => passwordRules.value.filter((rule) => rule.i
 
 const canSubmit = computed(
   () =>
-    isEmailValid.value && emailsMatch.value && metRulesCount.value === passwordRules.value.length,
+    firstName.value !== "" &&
+    lastName.value !== "" &&
+    isEmailValid.value &&
+    emailsMatch.value &&
+    metRulesCount.value === passwordRules.value.length &&
+    !props.isPending,
 );
 
 /** Sends the new account to the parent view, only once every rule is met. */
 function submit() {
   if (canSubmit.value) {
-    emit("submit", { email: email.value, password: password.value });
+    emit("submit", {
+      firstName: firstName.value,
+      lastName: lastName.value,
+      email: email.value,
+      password: password.value,
+    });
   }
 }
 </script>
 
 <template>
   <form class="flex flex-col gap-5" novalidate @submit.prevent="submit">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <TextField
+        id="register-first-name"
+        v-model="firstName"
+        label="Prénom"
+        autocomplete="given-name"
+        maxlength="50"
+        required
+        :error="errors.firstName"
+      />
+      <TextField
+        id="register-last-name"
+        v-model="lastName"
+        label="Nom"
+        autocomplete="family-name"
+        maxlength="50"
+        required
+        :error="errors.lastName"
+      />
+    </div>
+
     <div class="flex flex-col gap-2">
       <label for="register-email" class="text-sm text-forest">Email</label>
       <input
@@ -44,7 +83,8 @@ function submit() {
         required
         class="field"
       />
-      <p v-if="isEmailValid" class="text-sm text-forest">Adresse mail valide</p>
+      <p v-if="errors.email" class="text-sm font-medium text-danger">{{ errors.email }}</p>
+      <p v-else-if="isEmailValid" class="text-sm text-forest">Adresse mail valide</p>
     </div>
 
     <div class="flex flex-col gap-2">
@@ -78,6 +118,7 @@ function submit() {
         placeholder="12 caractères minimum"
         described-by="register-password-rules"
       />
+      <p v-if="errors.password" class="text-sm font-medium text-danger">{{ errors.password }}</p>
       <progress
         class="progress w-full text-forest"
         aria-label="Critères de mot de passe validés"

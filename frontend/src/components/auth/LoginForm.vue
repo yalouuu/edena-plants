@@ -1,15 +1,20 @@
 <script setup>
 import { computed, ref } from "vue";
 import { isValidEmail } from "@/utils/validation";
-import PasswordField from "./PasswordField.vue";
+import PasswordField from "@/components/form/PasswordField.vue";
 
+const props = defineProps({
+  isPending: { type: Boolean, default: false },
+});
 const emit = defineEmits(["submit"]);
 
 const email = ref("");
 const password = ref("");
 
 const isEmailValid = computed(() => isValidEmail(email.value));
-const canSubmit = computed(() => isEmailValid.value && password.value !== "");
+const canSubmit = computed(
+  () => isEmailValid.value && password.value !== "" && !props.isPending,
+);
 
 /** Sends the credentials to the parent view, only once the form is complete. */
 function submit() {

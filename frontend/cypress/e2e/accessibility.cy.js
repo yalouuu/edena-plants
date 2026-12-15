@@ -35,6 +35,17 @@ describe("Accessibility", () => {
     cy.accessibilityViolations().should("deep.equal", []);
   });
 
+  [
+    ["customer", "/compte"],
+    ["admin", "/admin"],
+  ].forEach(([role, page]) => {
+    it(`has no violation on ${page} (${role})`, () => {
+      cy.visitAs(role, page);
+      cy.get("main h1").should("be.visible");
+      cy.accessibilityViolations().should("deep.equal", []);
+    });
+  });
+
   it("detects a page broken on purpose", () => {
     // Guards the audit itself: without this test, a silent audit would look like a success.
     cy.visit("/connexion");

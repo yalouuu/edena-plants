@@ -2,17 +2,25 @@
 /**
  * Navigation bar: full links on desktop, collapsible menu below the "lg" breakpoint.
  */
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { RouterLink, useRouter } from "vue-router";
 import { Menu, ShoppingCart, UserRound, X } from "@lucide/vue";
+import { useAuthStore } from "@/stores/auth";
 
-const links = [
+const auth = useAuthStore();
+
+const publicLinks = [
   { to: { name: "home" }, label: "Accueil" },
   { to: { name: "care-tips" }, label: "Conseils d’entretien" },
   { to: { name: "shop" }, label: "Boutique" },
   { to: { name: "pre-order" }, label: "Précommande" },
   { to: { name: "contact" }, label: "Contact" },
 ];
+
+// The back office link only appears for administrators.
+const links = computed(() =>
+  auth.isAdmin ? [...publicLinks, { to: { name: "admin" }, label: "Admin" }] : publicLinks,
+);
 
 const isMenuOpen = ref(false);
 
@@ -54,8 +62,8 @@ useRouter().afterEach(() => {
         </RouterLink>
 
         <RouterLink
-          :to="{ name: 'auth' }"
-          aria-label="Mon compte"
+          :to="{ name: auth.isAuthenticated ? 'account' : 'auth' }"
+          :aria-label="auth.isAuthenticated ? 'Mon compte' : 'Se connecter'"
           class="rounded-full p-2 text-forest hover:bg-mint/30"
         >
           <UserRound class="size-7 lg:size-8" aria-hidden="true" />

@@ -1,3 +1,4 @@
-_security_logout:
-    resource: security.route_loader.logout
-    type: service
+# Handled by the json_login authenticator, see config/packages/security.yaml.
+api_login:
+    path: /api/login
+    methods: [POST]

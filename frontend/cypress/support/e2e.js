@@ -25,3 +25,32 @@ Cypress.Commands.add("accessibilityViolations", () =>
     }),
   ),
 );
+
+const ACCOUNTS = {
+  customer: {
+    id: 2,
+    email: "julien@edena.test",
+    firstName: "Julien",
+    lastName: "Martin",
+    roles: ["ROLE_CUSTOMER"],
+  },
+  admin: {
+    id: 1,
+    email: "admin@edena.test",
+    firstName: "Admin",
+    lastName: "Edena",
+    roles: ["ROLE_ADMIN"],
+  },
+};
+
+/**
+ * Opens a page as a logged in user, without the real API.
+ *
+ * @param {"customer"|"admin"} role
+ */
+Cypress.Commands.add("visitAs", (role, path) => {
+  cy.intercept("GET", "/api/me", ACCOUNTS[role]).as("me");
+  cy.visit(path, {
+    onBeforeLoad: (window) => window.localStorage.setItem("edena-session", "1"),
+  });
+});
