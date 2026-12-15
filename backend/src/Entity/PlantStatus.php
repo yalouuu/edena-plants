@@ -20,6 +20,7 @@ class PlantStatus
     public const string PRE_ORDER = 'pre_order';
     public const string ACCLIMATING = 'acclimating';
     public const string ARCHIVED = 'archived';
+    public const array CODES = [self::AVAILABLE, self::PRE_ORDER, self::ACCLIMATING, self::ARCHIVED];
 
     #[ORM\Id]
     #[ORM\GeneratedValue]

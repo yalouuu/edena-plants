@@ -47,10 +47,13 @@ describe("Accessibility", () => {
     ["customer", "/compte/messages/1"],
     ["customer", "/compte/informations"],
     ["customer", "/compte/adresses"],
-    ["admin", "/admin"],
+    ["admin", "/admin/plantes"],
+    ["admin", "/admin/plantes/nouvelle"],
+    ["admin", "/admin/plantes/1"],
   ].forEach(([role, page]) => {
     it(`has no violation on ${page} (${role})`, () => {
       cy.stubAccount();
+      cy.stubBackOffice();
       cy.visitAs(role, page);
       cy.get("main h1").should("be.visible");
       cy.get("main").should("not.contain.text", "Chargement en cours");

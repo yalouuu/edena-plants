@@ -28,17 +28,19 @@ final class CatalogueTest extends ApiTestCase
     {
         $this->login(AppFixtures::ADMIN_EMAIL);
 
-        self::assertCount(5, $this->api('GET', '/plants'));
+        self::assertCount(5, $this->api('GET', '/admin/plants'));
+        // The shop itself is the same for everyone.
+        self::assertCount(4, $this->api('GET', '/plants'));
     }
 
     public function testAHiddenPlantCannotBeOpenedDirectly(): void
     {
-        $path = '/plants/'.$this->plantId('Alocasia Black Velvet');
-        $this->api('GET', $path);
+        $id = $this->plantId('Alocasia Black Velvet');
+        $this->api('GET', "/plants/$id");
         self::assertResponseStatusCodeSame(404);
 
         $this->login(AppFixtures::ADMIN_EMAIL);
-        $this->api('GET', $path);
+        $this->api('GET', "/admin/plants/$id");
         self::assertResponseIsSuccessful();
     }
 

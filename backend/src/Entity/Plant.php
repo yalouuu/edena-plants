@@ -8,9 +8,16 @@ use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\QueryParameter;
+use App\Dto\PlantInput;
+use App\State\DeletionProcessor;
+use App\State\PhotoUploadProcessor;
+use App\State\PlantProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -37,6 +44,33 @@ use Symfony\Component\Validator\Constraints as Assert;
         ]),
     ],
     normalizationContext: ['groups' => ['plant:read']],
+)]
+// Back office: the same plants, whatever their status.
+#[ApiResource(
+    operations: [
+        new GetCollection(
+            uriTemplate: '/admin/plants',
+            parameters: [
+                'status' => new QueryParameter(filter: new ExactFilter(), property: 'status.code'),
+                'search' => new QueryParameter(filter: new PartialSearchFilter(), property: 'variety.name'),
+            ],
+        ),
+        new Get(uriTemplate: '/admin/plants/{id}'),
+        new Post(uriTemplate: '/admin/plants', input: PlantInput::class, processor: PlantProcessor::class),
+        new Put(uriTemplate: '/admin/plants/{id}', input: PlantInput::class, processor: PlantProcessor::class),
+        new Delete(uriTemplate: '/admin/plants/{id}', processor: DeletionProcessor::class),
+        new Post(
+            uriTemplate: '/admin/plants/{id}/photos',
+            inputFormats: ['multipart' => ['multipart/form-data']],
+            read: true,
+            deserialize: false,
+            throwOnNotFound: true,
+            processor: PhotoUploadProcessor::class,
+        ),
+    ],
+    normalizationContext: ['groups' => ['plant:read']],
+    order: ['id' => 'DESC'],
+    security: "is_granted('ROLE_ADMIN')",
 )]
 #[ORM\Entity]
 #[ORM\Table(name: 'plant')]

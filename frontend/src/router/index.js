@@ -110,7 +110,24 @@ const routes = [
     path: "/admin",
     name: "admin",
     component: () => import("@/views/admin/AdminView.vue"),
+    // Child routes inherit these rules.
     meta: { title: "Administration", requiresAuth: true, requiresAdmin: true },
+    redirect: { name: "admin-plants" },
+    children: [
+      {
+        path: "plantes",
+        name: "admin-plants",
+        component: () => import("@/views/admin/AdminPlantsView.vue"),
+        meta: { title: "Plantes" },
+      },
+      {
+        path: "plantes/:id(\\d+|nouvelle)",
+        name: "admin-plant",
+        component: () => import("@/views/admin/AdminPlantView.vue"),
+        props: true,
+        meta: { title: "Plante" },
+      },
+    ],
   },
   {
     path: "/:pathMatch(.*)*",

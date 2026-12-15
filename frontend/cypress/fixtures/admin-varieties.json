@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Alocasia Black Velvet",
+    "species": {
+      "id": 30,
+      "name": "Alocasia"
+    },
+    "description": "L’Alocasia Black Velvet garde une petite taille. Ses feuilles presque noires, au toucher velouté, sont parcourues de nervures argentées.\n\nElle demande une humidité élevée et un arrosage modéré."
+  },
+  {
+    "id": 2,
+    "name": "Monstera Bulbasaur",
+    "species": {
+      "id": 29,
+      "name": "Monstera"
+    },
+    "description": "La Monstera Bulbasaur est une variété de collection au feuillage vert intense, parcouru de reflets plus clairs.\n\nCompacte et vigoureuse, elle convient aussi aux collectionneurs qui débutent."
+  },
+  {
+    "id": 3,
+    "name": "Monstera Starlight",
+    "species": {
+      "id": 29,
+      "name": "Monstera"
+    },
+    "description": "La Monstera Starlight se distingue par ses feuilles vert profond traversées de marbrures blanc crème. Chaque feuille porte un motif différent, ce qui rend chaque plante unique.\n\nEn grandissant, elle développe des découpes et des perforations. Elle apprécie une lumière vive sans soleil direct et un substrat aéré."
+  },
+  {
+    "id": 4,
+    "name": "Monstera White Monster",
+    "species": {
+      "id": 29,
+      "name": "Monstera"
+    },
+    "description": "La Monstera White Monster offre une panachure blanche très contrastée sur un feuillage large.\n\nLes zones blanches ne produisent pas de chlorophylle : une bonne lumière est importante pour garder une croissance régulière."
+  }
+]

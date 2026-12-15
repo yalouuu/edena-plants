@@ -7,13 +7,13 @@ import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { Search } from "@lucide/vue";
 import { request, requestPage } from "@/api/client";
+import PaginationNav from "@/components/ui/PaginationNav.vue";
 import RequestState from "@/components/ui/RequestState.vue";
 import { useRequest } from "@/composables/useRequest";
 import PlantCard from "./PlantCard.vue";
 
 const props = defineProps({ status: { type: String, required: true } });
 
-const PAGE_SIZE = 12;
 const SORTS = {
   newest: { label: "Nouveautés", query: { "order[createdAt]": "desc" } },
   cheapest: { label: "Prix croissant", query: { "order[price]": "asc" } },
@@ -46,7 +46,6 @@ const { data, error, isLoading, load } = useRequest(() =>
     ...SORTS[sort.value].query,
   }),
 );
-const pageCount = computed(() => Math.ceil((data.value?.total ?? 0) / PAGE_SIZE));
 
 /** Changing a filter always goes back to the first page. */
 function applyFilters(changes) {
@@ -147,28 +146,10 @@ watch(
       </li>
     </ul>
 
-    <nav
-      v-if="pageCount > 1"
-      aria-label="Pagination"
-      class="mt-10 flex items-center justify-center gap-4"
-    >
-      <button
-        type="button"
-        class="btn-brand"
-        :disabled="page === 1"
-        @click="applyFilters({ page: page - 1 })"
-      >
-        Précédent
-      </button>
-      <span>Page {{ page }} sur {{ pageCount }}</span>
-      <button
-        type="button"
-        class="btn-brand"
-        :disabled="page >= pageCount"
-        @click="applyFilters({ page: page + 1 })"
-      >
-        Suivant
-      </button>
-    </nav>
+    <PaginationNav
+      :page="page"
+      :total="data?.total"
+      @update:page="applyFilters({ page: $event })"
+    />
   </RequestState>
 </template>

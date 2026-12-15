@@ -5,9 +5,16 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Put;
+use App\Dto\VarietyInput;
+use App\State\DeletionProcessor;
+use App\State\VarietyProcessor;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -20,6 +27,19 @@ use Symfony\Component\Validator\Constraints as Assert;
     order: ['name' => 'ASC'],
     paginationEnabled: false,
 )]
+// Back office, with the description.
+#[ApiResource(
+    operations: [
+        new GetCollection(uriTemplate: '/admin/varieties', paginationEnabled: false),
+        new Post(uriTemplate: '/admin/varieties', input: VarietyInput::class, processor: VarietyProcessor::class),
+        new Put(uriTemplate: '/admin/varieties/{id}', input: VarietyInput::class, processor: VarietyProcessor::class),
+        new Delete(uriTemplate: '/admin/varieties/{id}', processor: DeletionProcessor::class),
+    ],
+    normalizationContext: ['groups' => ['variety:read', 'variety:admin']],
+    order: ['name' => 'ASC'],
+    security: "is_granted('ROLE_ADMIN')",
+)]
+#[UniqueEntity('name', message: 'Cette variété existe déjà.')]
 #[ORM\Entity]
 #[ORM\Table(name: 'variety')]
 class Variety
@@ -73,7 +93,7 @@ class Variety
         $this->species = $species;
     }
 
-    #[Groups(['plant:item'])]
+    #[Groups(['plant:item', 'variety:admin'])]
     public function getDescription(): string
     {
         return $this->description;
