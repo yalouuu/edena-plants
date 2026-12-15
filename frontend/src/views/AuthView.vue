@@ -2,7 +2,7 @@
 /**
  * Login and registration page. Both forms keep their values when switching tabs.
  */
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import LoginForm from "@/components/auth/LoginForm.vue";
 import RegisterForm from "@/components/auth/RegisterForm.vue";
 
@@ -16,12 +16,14 @@ const tabs = [
   },
 ];
 
-const activeTab = ref(tabs[0]);
+// Only the identifier is reactive: Vue would wrap a whole tab in a proxy, never equal to the original.
+const activeTabId = ref("login");
+const activeTab = computed(() => tabs.find((tab) => tab.id === activeTabId.value));
 const message = ref("");
 
 /** A message only concerns the form it comes from. */
-function selectTab(tab) {
-  activeTab.value = tab;
+function selectTab(id) {
+  activeTabId.value = id;
   message.value = "";
 }
 </script>
@@ -38,12 +40,12 @@ function selectTab(tab) {
           type="button"
           class="-mb-0.5 flex-1 cursor-pointer py-2"
           :class="
-            tab === activeTab
+            tab.id === activeTabId
               ? 'border-b-4 border-forest font-semibold text-forest'
               : 'text-ink/75 hover:text-ink'
           "
-          :aria-pressed="tab === activeTab"
-          @click="selectTab(tab)"
+          :aria-pressed="tab.id === activeTabId"
+          @click="selectTab(tab.id)"
         >
           {{ tab.label }}
         </button>

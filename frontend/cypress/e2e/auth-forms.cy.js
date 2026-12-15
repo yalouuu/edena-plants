@@ -40,6 +40,12 @@ describe("Login and registration forms", () => {
       cy.get("#register-email").should("not.exist");
     });
 
+    it("highlights the active tab only", () => {
+      cy.get('main button[aria-pressed="true"]').should("have.text", "Connexion");
+      openTab("Inscription");
+      cy.get('main button[aria-pressed="true"]').should("have.text", "Inscription");
+    });
+
     it("keeps the values of both forms when switching tabs", () => {
       fillLogin();
       openTab("Inscription");
