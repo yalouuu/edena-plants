@@ -168,6 +168,24 @@ const routes = [
     ],
   },
   {
+    path: "/cguv",
+    name: "terms",
+    component: () => import("@/views/legal/TermsView.vue"),
+    meta: { title: "Conditions générales" },
+  },
+  {
+    path: "/mentions-legales",
+    name: "legal-notice",
+    component: () => import("@/views/legal/LegalNoticeView.vue"),
+    meta: { title: "Mentions légales" },
+  },
+  {
+    path: "/cookies",
+    name: "privacy",
+    component: () => import("@/views/legal/PrivacyView.vue"),
+    meta: { title: "Cookies et données personnelles" },
+  },
+  {
     path: "/:pathMatch(.*)*",
     name: "not-found",
     component: () => import("@/views/NotFoundView.vue"),

@@ -7,6 +7,9 @@ const PAGES = [
   "/contact",
   "/panier",
   "/connexion",
+  "/cguv",
+  "/mentions-legales",
+  "/cookies",
   "/adresse-inconnue",
 ];
 
